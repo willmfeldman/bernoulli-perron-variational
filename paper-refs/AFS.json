@@ -1544,15 +1544,16 @@
   "aux": [
    "bernoulli-paper.aux"
   ],
-  "aux_sha256": "8061308c9ac7e01635acefc2111291b4fb801e9ffb606e27c2313220fe470782",
+  "aux_sha256": "9298afdba9cce8d3a18d22f4b08d80d96cd01c2e51eb9f1be482d741a82ac0ff",
   "frozen": {
    "compile": "latexmk -pdf -interaction=nonstopmode -halt-on-error bernoulli-paper.tex",
-   "repo_commit": "8eec0e275311d84b6f50612b38a6f564d29e0264"
+   "repo_commit": "31f10ef21103ec4550bdc128191d0e892945415c",
+   "tag": "arxiv-v2"
   },
   "tex": [
    "bernoulli-paper.tex"
   ],
-  "tex_sha256": "dec0b3e5a3cfc42142c1e526cb9c445a62f19747b9cddeb9b0eeb050e91f46c3"
+  "tex_sha256": "a84a71eeac0960d1de5b7657ec9340ec0df1bd4d1f344c98a4a5bb482ca298c0"
  },
  "title": "Variational properties of Perron's extremal solutions in the Bernoulli one-phase problem",
  "version": "v2"

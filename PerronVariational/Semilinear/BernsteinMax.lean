@@ -10,6 +10,8 @@ public import PerronVariational.Defs.Semilinear
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.ContinuousFunctionalCalculus
 import PerronVariational.Semilinear.BernsteinPoint
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Pow
 
 /-!
 # The Bernstein computation at a maximum point (Steps 1 and 3)

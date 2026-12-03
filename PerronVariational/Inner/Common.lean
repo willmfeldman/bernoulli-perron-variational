@@ -59,7 +59,7 @@ theorem IsSemilinearSolOn.continuousOn_lapₓ {U : Set (E d)} {Q : E d → ℝ} 
     (hβ : IsReactionProfile β) {ε : ℝ} {I : Set ℝ} {v : E d × ℝ → ℝ}
     (hv : IsSemilinearSolOn U Q β ε I v) (hQ : ContinuousOn Q U) :
     ContinuousOn (lapₓ v) (U ×ˢ I) := by
-  refine (hv.2.2.2.2.2.1.add (((hQ.comp continuousOn_fst fun p hp ↦ hp.1).pow 2).mul
+  refine (hv.2.2.2.2.2.1.add (((hQ.comp continuousOn_fst fun p (hp : p ∈ U ×ˢ I) ↦ hp.1).pow 2).mul
     ((hβ.continuous_betaEps ε).comp_continuousOn hv.1))).congr fun p hp ↦ ?_
   simp only [Pi.add_apply, Pi.mul_apply, Pi.pow_apply, Function.comp_apply]
   rw [hv.2.2.2.2.2.2 p hp]

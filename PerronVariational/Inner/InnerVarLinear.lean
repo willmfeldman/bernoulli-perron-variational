@@ -6,6 +6,7 @@ Authors: William M. Feldman
 module
 
 public import PerronVariational.Defs.Stationary
+import Mathlib.Analysis.Calculus.FDeriv.Mul
 
 /-!
 # Linearity of the inner variation integrand in the test field

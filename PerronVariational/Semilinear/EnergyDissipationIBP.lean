@@ -344,7 +344,7 @@ theorem contDiff_trunc (σ : ℝ) : ContDiff ℝ 1 (trunc σ) :=
     by rw [deriv_trunc]; exact continuous_truncDeriv σ⟩
 
 theorem nnnorm_deriv_trunc_le (σ s : ℝ) : ‖deriv (trunc σ) s‖₊ ≤ 1 := by
-  rw [deriv_trunc, ← NNReal.coe_le_coe, coe_nnnorm, Real.norm_eq_abs,
+  rw [deriv_trunc, ← NNReal.coe_le_coe, coe_nnNorm, Real.norm_eq_abs,
     abs_of_nonneg (truncDeriv_nonneg σ s)]
   exact truncDeriv_le_one σ s
 

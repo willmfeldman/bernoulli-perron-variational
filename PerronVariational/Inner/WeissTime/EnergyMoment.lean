@@ -13,6 +13,10 @@ import PerronVariational.Inner.Common
 import PerronVariational.Inner.WeakHeat
 import PerronVariational.Semilinear.Calculus
 import PerronVariational.Semilinear.Profiles
+public import Mathlib.LinearAlgebra.AffineSpace.Slope
+import Mathlib.Analysis.Calculus.FDeriv.Measurable
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.Analysis.Calculus.Deriv.Slope
 
 /-!
 # Time regularity of the energy density: the energy moment
@@ -478,15 +482,15 @@ theorem enorm_energyMoment_sub_le {U : Set (E d)} (hU : IsOpen U) {Q : E d → �
       rw [uIcc_of_le h12] at hτ
       exact (hder τ hτ).differentiableAt.hasDerivAt) hint
   rw [← hftc, intervalIntegral.integral_of_le h12, ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
-  refine (enorm_integral_le_lintegral_enorm _).trans (setLIntegral_mono' measurableSet_Ioc
+  refine (eNorm_integral_le_lintegral_eNorm _).trans (setLIntegral_mono' measurableSet_Ioc
     fun τ hτ ↦ ?_)
   have hτ' := Ioc_subset_Icc_self hτ
   rw [hderiv' τ hτ', ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
-  refine (enorm_integral_le_lintegral_enorm _).trans ?_
+  refine (eNorm_integral_le_lintegral_eNorm _).trans ?_
   rw [← lintegral_indicator hKm]
   refine lintegral_mono fun x ↦ ?_
   by_cases hx : x ∈ tsupport ψ
-  · rw [indicator_of_mem (hψK hx), Real.enorm_eq_ofReal_abs]
+  · rw [indicator_of_mem (hψK hx), Real.eNorm_eq_ofReal_abs]
     have h := hpt τ hτ' x
     rw [indicator_of_mem hx] at h
     calc ENNReal.ofReal |S₀ τ x| ≤ ENNReal.ofReal (c * (dₜ v (x, τ) ^ 2 + 1)) :=
@@ -495,7 +499,7 @@ theorem enorm_energyMoment_sub_le {U : Set (E d)} (hU : IsOpen U) {Q : E d → �
           rw [ENNReal.ofReal_mul hc0, ENNReal.ofReal_add (sq_nonneg _) zero_le_one,
             ENNReal.ofReal_one]
   · have : S₀ τ x = 0 := by simp [hS₀def, hψ0 x hx, hgψ0 x hx, -inner_gradient_right]
-    rw [this, enorm_zero]
+    rw [this, eNorm_zero]
     exact zero_le
 
 end Inner

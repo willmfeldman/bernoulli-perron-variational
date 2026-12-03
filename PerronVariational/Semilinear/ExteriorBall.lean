@@ -7,6 +7,7 @@ module
 
 public import PerronVariational.Basic.Setting
 import Mathlib.Order.CompletePartialOrder
+import Mathlib.Analysis.Calculus.MeanValue
 
 /-!
 # Uniform exterior balls for a `C²` domain

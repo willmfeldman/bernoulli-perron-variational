@@ -22,8 +22,8 @@ viscosity solutions of second order partial differential equations*, Bull. Amer.
 * `Registry.para_strict_comparison`: strict comparison for the parabolic Bernoulli problem
   [(3.1)](#AFS:e.bernoulli-parabolic), the paper's [Thm 3.7](#AFS:t.comparison), from Kim (2003),
   Thm 2.2. Proved in bernoulli-parabolic-comparison (`BernoulliComparison.para_strict_comparison`)
-  for its pointwise classical strict barriers; the parabolic notions agree with the paper's
-  (uniform barriers) when `Q` is continuous and positive, see
+  for its pointwise classical strict barriers; the paper's subsolutions (uniform barriers) are
+  subsolutions there and the supersolutions agree, when `Q` is continuous and positive, see
   `Parabolic/BernoulliComparisonBridge.lean`.
 * `Registry.semilinear_comparison`: comparison between continuous viscosity sub- and
   supersolutions of the semilinear equation `∂ₜu = Δu - Q² β_ε(u)` on a cylinder `V × (a, b]`
@@ -59,7 +59,7 @@ on a slightly smaller domain using the strict ordering near `∂_P`). Used in Pr
 [6.1](#AFS:p.inner-smallest) and [6.2](#AFS:p.inner-largest). Proved in
 bernoulli-parabolic-comparison: `BernoulliComparison.para_strict_comparison` (which does not need
 connectedness of `U`), for its pointwise classical strict barriers; transported through
-`isParaSub_iff_bpc` and `isParaSuper_iff_bpc`. -/
+`IsParaSub.toBPC` and `isParaSuper_iff_bpc`. -/
 theorem para_strict_comparison {U : Set (E d)} {Q : E d → ℝ} {T : ℝ} {u v : E d × ℝ → ℝ}
     (hU : IsOpen U) (hUb : Bornology.IsBounded U) (_hUc : IsConnected U)
     (hQ : ∃ K, LipschitzOnWith K Q (closure U)) (hQpos : ∃ c > 0, ∀ x ∈ closure U, c ≤ Q x)
@@ -73,7 +73,7 @@ theorem para_strict_comparison {U : Set (E d)} {Q : E d → ℝ} {T : ℝ} {u v 
   have hQU : ∀ x ∈ U, 0 < Q x := fun x hx ↦
     let ⟨_, hc, hcle⟩ := hQpos; hc.trans_le (hcle x (subset_closure hx))
   BernoulliComparison.para_strict_comparison hU hUb hQ hQpos hT hu hv
-    ((isParaSub_iff_bpc hU hQc hQU).1 hsub) ((isParaSuper_iff_bpc hU hQc hQU).1 hsuper) hN hprec
+    (hsub.toBPC hU hQc) ((isParaSuper_iff_bpc hU hQc hQU).1 hsuper) hN hprec
 
 /-- **Comparison for the semilinear equation.**
 Let `V ⊆ ℝᵈ` be bounded and open, `a < b`, `Q` Lipschitz on `V̄`, `β` a reaction profile

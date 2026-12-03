@@ -186,7 +186,8 @@ theorem TendstoWeakL2.mono_set {X F : Type*} [MeasurableSpace X] [NormedAddCommG
   have hle : μ.restrict Ω' ≤ μ.restrict Ω := Measure.restrict_mono hΩ' le_rfl
   refine ⟨fun i ↦ (h.1 i).mono_measure hle, h.2.1.mono_measure hle, fun φ hφ ↦ ?_⟩
   have hφ' : MemLp (Ω'.indicator φ) 2 (μ.restrict Ω) :=
-    (memLp_indicator_iff_restrict hm).2 (by rwa [Measure.restrict_restrict_of_subset hΩ'])
+    (memLp_indicator_iff_restrict hm.nullMeasurableSet).2
+      (by rwa [Measure.restrict_restrict_of_subset hΩ'])
   have key : ∀ g : X → F, ∫ x in Ω, inner ℝ (g x) (Ω'.indicator φ x) ∂μ =
       ∫ x in Ω', inner ℝ (g x) (φ x) ∂μ := by
     intro g

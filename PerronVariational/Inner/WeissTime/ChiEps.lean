@@ -149,7 +149,7 @@ theorem chiEps_time_translation (S : Setting d) (hβ : IsReactionProfile β)
     continuousOn_const.mul ((hBc _).comp_continuousOn (hv n).2.1.1)
   have hgc : ∀ n, ContinuousOn (gradₓ (v n)) (UInf S.U) := fun n ↦ (hsol n).2.2.1
   have hQ2c : ContinuousOn (fun p : E d × ℝ ↦ S.Q p.1 ^ 2) (UInf S.U) :=
-    (hQc.comp continuousOn_fst fun p hp ↦ hp.1).pow 2
+    (hQc.comp continuousOn_fst fun p (hp : p ∈ UInf S.U) ↦ hp.1).pow 2
   have hec : ∀ n, ContinuousOn (e n) (UInf S.U) := fun n ↦
     ((hgc n).norm.pow 2).add (hQ2c.mul (hχc n))
   have hFc : ∀ n, ContinuousOn (Fn n) (UInf S.U) := fun n ↦ (hgc n).norm.pow 2
@@ -204,18 +204,18 @@ theorem chiEps_time_translation (S : Setting d) (hβ : IsReactionProfile β)
       have h := abs_energy_sub_le (F₁ := Fn n (p + (y, 0))) (F₂ := Fn n p)
         (q₁ := S.Q (p + ((y, 0) : E d × ℝ)).1 ^ 2) (c₂ := chiEps β (ε n) (v n) p) hc.1 hc.2
         hq.1 hq.2.2
-      simp only [Real.enorm_eq_ofReal_abs]
+      simp only [Real.eNorm_eq_ofReal_abs]
       rw [← ENNReal.ofReal_mul hQm, ← ENNReal.ofReal_add (abs_nonneg _) (abs_nonneg _),
         ← ENNReal.ofReal_add (add_nonneg (abs_nonneg _) (abs_nonneg _))
           (mul_nonneg hQm (abs_nonneg _))]
       exact ENNReal.ofReal_le_ofReal h
     have hm1 : AEMeasurable (fun p ↦ ‖Fn n (p + (y, 0)) - Fn n p‖ₑ) (volume.restrict B') :=
       (((hFc n).comp (continuous_add_const _).continuousOn hmaps).sub
-        ((hFc n).mono hB'Ω)).enorm.aemeasurable hB'm
+        ((hFc n).mono hB'Ω)).eNorm.aemeasurable hB'm
     have hm2 : AEMeasurable (fun p : E d × ℝ ↦
         ‖S.Q (p + ((y, 0) : E d × ℝ)).1 ^ 2 - S.Q p.1 ^ 2‖ₑ) (volume.restrict B') :=
       ((hQ2c.comp (continuous_add_const _).continuousOn hmaps).sub
-        (hQ2c.mono hB'Ω)).enorm.aemeasurable hB'm
+        (hQ2c.mono hB'Ω)).eNorm.aemeasurable hB'm
     calc ∫⁻ p in B', ‖e n (p + (y, 0)) - e n p‖ₑ
         ≤ ∫⁻ p in B', (‖Fn n (p + (y, 0)) - Fn n p‖ₑ +
             ‖S.Q (p + ((y, 0) : E d × ℝ)).1 ^ 2 - S.Q p.1 ^ 2‖ₑ + ENNReal.ofReal Qm *

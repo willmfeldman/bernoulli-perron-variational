@@ -54,7 +54,7 @@ theorem memH1Loc_mono {U W : Set (E d)} {f : E d → ℝ} {G : E d → E d}
 theorem eLpNorm_two_eq {X : Type*} [MeasurableSpace X] {F : Type*} [NormedAddCommGroup F]
     (G : X → F) (μ : Measure X) (hG : AEStronglyMeasurable G μ) :
     eLpNorm G 2 μ = (∫⁻ x, ENNReal.ofReal (‖G x‖ ^ 2) ∂μ) ^ (1 / (2 : ℝ)) := by
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal two_ne_zero ENNReal.ofNat_ne_top hG]
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal two_ne_zero ENNReal.ofNat_ne_top hG]
   simp only [ENNReal.toReal_ofNat]
   congr 1
   refine lintegral_congr fun x ↦ ?_

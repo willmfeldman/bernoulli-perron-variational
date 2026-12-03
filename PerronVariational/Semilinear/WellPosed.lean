@@ -66,7 +66,8 @@ theorem betaEps_eq_zero_of_le {β : ℝ → ℝ} (hβ : IsReactionProfile β) {�
 /-- A bound `|g| ≤ M` on `U` extends to `Ū` for continuous `g`. -/
 theorem abs_le_on_closure {U : Set (E d)} {g : E d → ℝ} (hg : Continuous g) {M : ℝ}
     (hM : ∀ x ∈ U, |g x| ≤ M) : ∀ x ∈ closure U, |g x| ≤ M := fun _ hx ↦
-  closure_minimal hM (isClosed_le (continuous_abs.comp hg) continuous_const) hx
+  closure_minimal (show U ⊆ {x | |g x| ≤ M} from hM)
+    (isClosed_le (continuous_abs.comp hg) continuous_const) hx
 
 /-- **[Proposition 3.12](#AFS:p.semilinear-wellposed)** for a well-prepared family of data and the
 corresponding solutions of [(3.4)](#AFS:e.bernoulli-parabolic-semilinear). -/

@@ -364,7 +364,7 @@ theorem eLpNorm_two_le_of_weight {U K : Set (E d)} (hKU : K ⊆ U) {D : E d → 
     (hi : IntegrableOn (fun x ↦ η x * ‖D x‖ ^ 2) U) :
     eLpNorm D 2 (volume.restrict K) ≤
       ENNReal.ofReal (∫ x in U, η x * ‖D x‖ ^ 2) ^ (1 / (2 : ℝ)) := by
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal two_ne_zero ENNReal.ofNat_ne_top hDm]
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal two_ne_zero ENNReal.ofNat_ne_top hDm]
   simp only [ENNReal.toReal_ofNat]
   refine ENNReal.rpow_le_rpow ?_ (by norm_num)
   rw [ofReal_integral_eq_lintegral_ofReal hi

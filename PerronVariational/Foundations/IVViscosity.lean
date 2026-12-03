@@ -120,7 +120,7 @@ theorem isViscSub_of_isViscositySolutionQ {W : Set (E d)} {Q u : E d → ℝ} (h
       rw [Set.mem_ofPred_eq, max_eq_right hb2.le] at hb1
       exact absurd hb.2 (not_lt.2 hb1)
     have hfr : x ∈ frontier {y | 0 < u y} :=
-      ⟨closure_mono (fun y hy ↦ hy.2) hxcl, fun hint ↦ by
+      ⟨(by refine closure_mono ?_ hxcl; exact fun y hy ↦ hy.2), fun hint ↦ by
         have : x ∈ {y | 0 < u y} := interior_subset hint; linarith [this.out]⟩
     obtain ⟨ρ, hρ, hρW⟩ := Metric.isOpen_iff.1 hW x hxW
     refine ⟨hφx, h.one_le_norm_gradient x ⟨hxW, hfr⟩ (min ε ρ) (lt_min hε hρ)

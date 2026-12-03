@@ -78,7 +78,8 @@ theorem mem_closure_pos_of_gradₓ_ne_zero {φ : E d × ℝ → ℝ} {p : E d ×
   rw [hval] at hd
   have hslope := hasDerivAt_iff_tendsto_slope.1 hd
   have hev : ∀ᶠ s in 𝓝[>] (0 : ℝ), 0 < slope (φ ∘ L) 0 s :=
-    (hslope.mono_left (nhdsWithin_mono _ fun s (hs : 0 < s) ↦ ne_of_gt hs)).eventually
+    (hslope.mono_left (nhdsWithin_mono _
+      (show Ioi (0 : ℝ) ⊆ {0}ᶜ from fun s (hs : 0 < s) ↦ ne_of_gt hs))).eventually
       (lt_mem_nhds hpos)
   have hmem : ∀ᶠ s in 𝓝[>] (0 : ℝ), L s ∈ {q | 0 < φ q} := by
     filter_upwards [hev, self_mem_nhdsWithin] with s hs (hs0 : 0 < s)

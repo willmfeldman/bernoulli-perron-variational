@@ -33,7 +33,8 @@ Test functions are globally smooth on space-time; the paper uses `φ ∈ C^∞(V
 are equivalent by a cutoff argument, since all conditions are local. The classical strict
 sub/supersolutions are the paper's, with uniform constants `a₀, δ₀`
 (`IsClassicalStrictParaSubWith`). The dependency bernoulli-parabolic-comparison uses a pointwise
-form; the resulting parabolic notions agree when `Q` is continuous and positive
+form, with nonzero free-boundary gradient for strict supersolutions; when `Q` is continuous and
+positive, the supersolutions agree and the subsolutions here are subsolutions there
 (`Parabolic/BernoulliComparisonBridge.lean`).
 
 Note: `E d × ℝ` carries the product (sup) metric; this only enters through the distance
@@ -66,7 +67,7 @@ def parBdryInf (U : Set (E d)) : Set (E d × ℝ) :=
   (closure U ×ˢ {0}) ∪ (frontier U ×ˢ Ici 0)
 
 /-- The parabolic cylinder `Q_r(x, t) = B_r(x) × (t - r², t]` (paper, [§1.2](#AFS:ss.notation)). -/
-def parCyl (x : E d) (t r : ℝ) : Set (E d × ℝ) := ball x r ×ˢ Ioc (t - r ^ 2) t
+noncomputable def parCyl (x : E d) (t r : ℝ) : Set (E d × ℝ) := ball x r ×ˢ Ioc (t - r ^ 2) t
 
 /-- `V × (a, b] ⊂⊂ U × I` is an admissible test cylinder
 ([Definition 3.3](#AFS:d.parabolic-supersolution)): `V` is open and bounded, `a < b`, and

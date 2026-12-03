@@ -24,13 +24,17 @@ bernoulli-parabolic-comparison (`BernoulliComparison.para_strict_comparison`).
 Cylinders, parabolic boundaries and the orderings `≺`, `≺_E` agree with the dependency's by `rfl`.
 The classical strict sub/supersolutions differ: here they are the paper's, with uniform constants
 `a₀, δ₀` (`IsClassicalStrictParaSubWith`), while the dependency uses the pointwise inequalities on
-`\overline{{φ > 0}} ∩ (V̄ × [a, b])` and `∂{φ > 0} ∩ (V̄ × [a, b])`. The parabolic solution notions
-(Definitions [3.3](#AFS:d.parabolic-supersolution) and [3.5](#AFS:d.parabolic-relaxed-subsolution))
-nevertheless coincide when `Q` is continuous and positive on the open set `U`
-(`isParaSuper_iff_bpc`, `isParaSub_iff_bpc`, `isParaRelaxedSub_iff_bpc`):
+`\overline{{φ > 0}} ∩ (V̄ × [a, b])` and `∂{φ > 0} ∩ (V̄ × [a, b])`, and requires the free-boundary
+gradient of its strict supersolutions to be nonzero. When `Q` is continuous and positive on the
+open set `U`, supersolutions (Definition [3.3](#AFS:d.parabolic-supersolution)) coincide
+(`isParaSuper_iff_bpc`), and our subsolutions and relaxed subsolutions (Definitions
+[3.3](#AFS:d.parabolic-supersolution) and [3.5](#AFS:d.parabolic-relaxed-subsolution)) are
+subsolutions and relaxed subsolutions of the dependency (`IsParaSub.toBPC`,
+`IsParaRelaxedSub.toBPC`); the dependency's sub-side notions are tested against fewer
+supersolutions, so they are weaker:
 
-* a uniform barrier is a pointwise barrier (`IsClassicalStrictParaSub.toBPC`), so the dependency's
-  notions imply ours;
+* a uniform strict subsolution is a pointwise one (`IsClassicalStrictParaSub.toBPC`), so the
+  dependency's supersolutions are ours;
 * a pointwise barrier `φ` is replaced by a uniform barrier `ψ = φ - c (1 - ζ) ≤ φ` which agrees with
   `φ` near `\overline{{φ > 0}} ∩ (V̄ × [a, b])` (`exists_regularization_sub`,
   `exists_regularization_super`); the comparison tests for `φ` and `ψ` are equivalent, so our
@@ -116,38 +120,30 @@ theorem precOn_bdry_of_regularization {V : Set (E d)} {a b : ℝ} {φ ψ : E d �
   rw [hψW (hAW ⟨subset_closure hpos, hpK⟩)]
   exact h1
 
-/-- **[Definition 3.3](#AFS:d.parabolic-supersolution) (subsolutions) agrees with the
-dependency's** when `Q` is continuous and positive on the open set `U`. -/
-theorem isParaSub_iff_bpc (hU : IsOpen U) (hQ : ContinuousOn Q U) (hQpos : ∀ x ∈ U, 0 < Q x) :
-    IsParaSub U Q I u ↔ BernoulliComparison.IsParaSub U Q I u := by
-  constructor
-  · rintro ⟨h1, h2, h3⟩
-    refine ⟨h1, h2, fun V a b φ hadm hφ hbd ↦ ?_⟩
-    obtain ⟨ψ, hψ, hψle, W, -, hAW, hψW⟩ :=
-      exists_regularization_super hU hQ hadm.2.1 (AdmissibleCyl.closure_subset hadm) hφ
-    have hin := h3 V a b ψ hadm hψ (precOn_bdry_of_regularization hadm.2.2.1.le
-      (fun p hp ↦ h2 p (hadm.2.2.2 hp)) hAW hψW hbd)
-    exact fun p hp ↦ (hin p hp).trans_le (hψle p)
-  · rintro ⟨h1, h2, h3⟩
-    exact ⟨h1, h2, fun V a b φ hadm hφ hbd ↦ h3 V a b φ hadm
-      (hφ.toBPC fun x hx ↦ hQpos x ((AdmissibleCyl.closure_subset hadm) hx)) hbd⟩
+/-- **A subsolution ([Definition 3.3](#AFS:d.parabolic-supersolution)) is a subsolution of the
+dependency** when `Q` is continuous on the open set `U`. -/
+theorem IsParaSub.toBPC (h : IsParaSub U Q I u) (hU : IsOpen U) (hQ : ContinuousOn Q U) :
+    BernoulliComparison.IsParaSub U Q I u := by
+  obtain ⟨h1, h2, h3⟩ := h
+  refine ⟨h1, h2, fun V a b φ hadm hφ hbd ↦ ?_⟩
+  obtain ⟨ψ, hψ, hψle, W, -, hAW, hψW⟩ :=
+    exists_regularization_super hU hQ hadm.2.1 (AdmissibleCyl.closure_subset hadm) hφ
+  have hin := h3 V a b ψ hadm hψ (precOn_bdry_of_regularization hadm.2.2.1.le
+    (fun p hp ↦ h2 p (hadm.2.2.2 hp)) hAW hψW hbd)
+  exact fun p hp ↦ (hin p hp).trans_le (hψle p)
 
-/-- **[Definition 3.5](#AFS:d.parabolic-relaxed-subsolution) (relaxed subsolutions) agrees with
-the dependency's** when `Q` is continuous and positive on the open set `U`. -/
-theorem isParaRelaxedSub_iff_bpc (hU : IsOpen U) (hQ : ContinuousOn Q U)
-    (hQpos : ∀ x ∈ U, 0 < Q x) {Eset : Set (E d × ℝ)} :
-    IsParaRelaxedSub U Q I u Eset ↔ BernoulliComparison.IsParaRelaxedSub U Q I u Eset := by
-  constructor
-  · rintro ⟨h1, h2, h3, h4, h5, h6⟩
-    refine ⟨h1, h2, h3, h4, h5, fun V a b φ hadm hφ hbd ↦ ?_⟩
-    obtain ⟨ψ, hψ, hψle, W, -, hAW, hψW⟩ :=
-      exists_regularization_super hU hQ hadm.2.1 (AdmissibleCyl.closure_subset hadm) hφ
-    have hin := h6 V a b ψ hadm hψ (precOn_bdry_of_regularization hadm.2.2.1.le
-      (fun p hp ↦ h2 p (hadm.2.2.2 hp)) hAW hψW hbd)
-    exact fun p hp ↦ (hin p hp).trans_le (hψle p)
-  · rintro ⟨h1, h2, h3, h4, h5, h6⟩
-    exact ⟨h1, h2, h3, h4, h5, fun V a b φ hadm hφ hbd ↦ h6 V a b φ hadm
-      (hφ.toBPC fun x hx ↦ hQpos x ((AdmissibleCyl.closure_subset hadm) hx)) hbd⟩
+/-- **A relaxed subsolution ([Definition 3.5](#AFS:d.parabolic-relaxed-subsolution)) is a relaxed
+subsolution of the dependency** when `Q` is continuous on the open set `U`. -/
+theorem IsParaRelaxedSub.toBPC {Eset : Set (E d × ℝ)} (h : IsParaRelaxedSub U Q I u Eset)
+    (hU : IsOpen U) (hQ : ContinuousOn Q U) :
+    BernoulliComparison.IsParaRelaxedSub U Q I u Eset := by
+  obtain ⟨h1, h2, h3, h4, h5, h6⟩ := h
+  refine ⟨h1, h2, h3, h4, h5, fun V a b φ hadm hφ hbd ↦ ?_⟩
+  obtain ⟨ψ, hψ, hψle, W, -, hAW, hψW⟩ :=
+    exists_regularization_super hU hQ hadm.2.1 (AdmissibleCyl.closure_subset hadm) hφ
+  have hin := h6 V a b ψ hadm hψ (precOn_bdry_of_regularization hadm.2.2.1.le
+    (fun p hp ↦ h2 p (hadm.2.2.2 hp)) hAW hψW hbd)
+  exact fun p hp ↦ (hin p hp).trans_le (hψle p)
 
 end Equiv
 

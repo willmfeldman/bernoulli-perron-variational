@@ -405,7 +405,7 @@ theorem not_frequently_pos_far (S : Setting 2) {u χ : E 2 → ℝ}
     intro k
     rw [eLpNorm_congr_ae (g := fun _ ↦ (1 : ℝ)) (by
       filter_upwards [hf k, hχ₀] with y h1 h2
-      simp [h1, h2]), eLpNorm_one_eq_lintegral_enorm aestronglyMeasurable_const]
+      simp [h1, h2]), eLpNorm_one_eq_lintegral_eNorm aestronglyMeasurable_const]
     simp
   have hRsub : R ⊆ closedBall 0 1 := fun y hy ↦
     ball_subset_closedBall (ball_subset_ball (by norm_num) hy.2)

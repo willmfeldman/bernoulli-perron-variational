@@ -10,6 +10,7 @@ import GMTFoundations.Sobolev.Lipschitz
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
 import Mathlib.Topology.Algebra.Module.Cardinality
 import PerronVariational.Inner.SliceHeat
+import Mathlib.Analysis.Calculus.LocalExtr.Basic
 
 /-!
 # The truncation argument: from the equation in `{f > 0}` to an energy identity

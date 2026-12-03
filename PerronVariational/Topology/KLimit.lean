@@ -279,8 +279,8 @@ theorem eventually_forall_lt_of_tendstoUniformlyOn (hF : IsCompact F) (hw : Cont
     refine eventually_inter_eq_empty_of_isCompact hF
       (eq_empty_of_forall_notMem fun x ⟨hxB, hxF⟩ ↦ ?_)
     have hcx : c ≤ w x := le_of_mem_upperKLimit hw hws
-      (Eventually.of_forall fun i p hp ↦ ⟨hp.1.2, hp.2⟩) hxB hxF
-    have hxE : x ∈ upperKLimit E l := upperKLimit_mono (fun i p hp ↦ hp.1.1) hxB
+      (Eventually.of_forall fun i p (hp : p ∈ B i) ↦ ⟨hp.1.2, hp.2⟩) hxB hxF
+    have hxE : x ∈ upperKLimit E l := upperKLimit_mono (fun i p (hp : p ∈ B i) ↦ hp.1.1) hxB
     exact (hc x ⟨hxE, hxF⟩).not_ge hcx
   filter_upwards [hB] with i hi p hp
   by_contra! hcp
@@ -363,7 +363,7 @@ filter. No monotonicity of `S` is needed. -/
 theorem upperKLimit_iInter_subset_closure_iUnion (l : Filter ι) :
     upperKLimit (fun T ↦ ⋂ t ≥ T, S t) l ⊆ closure (⋃ t, S t) :=
   upperKLimit_subset_closure_of_eventually <| Eventually.of_forall fun T ↦
-    (biInter_subset_of_mem le_rfl).trans (subset_iUnion S T)
+    (iInter₂_subset T (le_refl T)).trans (subset_iUnion S T)
 
 end Iinter
 

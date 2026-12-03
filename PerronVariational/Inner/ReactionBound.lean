@@ -210,9 +210,9 @@ theorem ofReal_integral_cutoff_reaction_le {U : Set (E d)} (hU : IsOpen U) {Q : 
   have h2 : ENNReal.ofReal |∫ x, θ x * dₜ u (x, t)| ≤
       ∫⁻ x in K, (ENNReal.ofReal (dₜ u (x, t) ^ 2) + 1) := by
     rw [← Real.norm_eq_abs, ofReal_norm, ← lintegral_indicator hKm]
-    refine (enorm_integral_le_lintegral_enorm _).trans (lintegral_mono fun x ↦ ?_)
+    refine (eNorm_integral_le_lintegral_eNorm _).trans (lintegral_mono fun x ↦ ?_)
     by_cases hx : x ∈ K
-    · rw [indicator_of_mem hx, Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_one,
+    · rw [indicator_of_mem hx, Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_one,
         ← ENNReal.ofReal_add (sq_nonneg _) zero_le_one]
       refine ENNReal.ofReal_le_ofReal ?_
       rw [abs_mul, abs_of_nonneg (hθ01 x).1]
@@ -290,7 +290,7 @@ theorem semilinear_betaEps_lintegral_le (S : Setting d) {β : ℝ → ℝ} (hβ 
   have hβc : ContinuousOn (fun q : E d × ℝ ↦ betaEps β ε (u q)) (UInf S.U) :=
     (hβ.continuous_betaEps ε).comp_continuousOn hsol.1
   have hQ2c : ContinuousOn (fun q : E d × ℝ ↦ S.Q q.1 ^ 2) (UInf S.U) :=
-    (hQc.comp continuousOn_fst fun p hp ↦ hp.1).pow 2
+    (hQc.comp continuousOn_fst fun p (hp : p ∈ UInf S.U) ↦ hp.1).pow 2
   -- the tested reaction term
   set f : E d × ℝ → ℝ≥0∞ := Bx.indicator
     (fun q ↦ ENNReal.ofReal (θ q.1 * (S.Q q.1 ^ 2 * betaEps β ε (u q)))) with hfdef
@@ -340,7 +340,7 @@ theorem semilinear_betaEps_lintegral_le (S : Setting d) {β : ℝ → ℝ} (hβ 
       exact ofReal_integral_cutoff_reaction_le S.isOpen hβ hsol hQc hθ1' hθc hθU hθ01 hCθ' hL'0
         htpos fun x hx ↦ hLu (x, t) ⟨hx, ht⟩
     · rw [indicator_of_notMem ht]
-      have h0 : ∀ x, f (x, t) = 0 := fun x ↦ indicator_of_notMem (fun h ↦ ht h.2) _
+      have h0 : ∀ x, f (x, t) = 0 := fun x ↦ indicator_of_notMem (fun (h : (x, t) ∈ Bx) ↦ ht h.2) _
       simp [h0]
   -- the dissipation term
   set F : E d × ℝ → ℝ≥0∞ := fun q ↦ ENNReal.ofReal (dₜ u q ^ 2) + 1 with hFdef
@@ -361,7 +361,7 @@ theorem semilinear_betaEps_lintegral_le (S : Setting d) {β : ℝ → ℝ} (hβ 
       · rw [indicator_of_notMem hx, indicator_of_notMem (show (x, t) ∉ Bx from fun h ↦ hx h.1)]
     · rw [indicator_of_notMem ht]
       have h0 : ∀ x, Bx.indicator F (x, t) = 0 := fun x ↦
-        indicator_of_notMem (fun h ↦ ht h.2) _
+        indicator_of_notMem (fun (h : (x, t) ∈ Bx) ↦ ht h.2) _
       simp [h0]
   have hdis := semilinear_dissipation S hβ hεpos hH1 hu T₂ (by linarith)
   have hBxsub : Bx ⊆ S.U ×ˢ Ioc 0 T₂ := prod_mono hθU fun t ht ↦ ⟨hT₁.trans_le ht.1, ht.2⟩

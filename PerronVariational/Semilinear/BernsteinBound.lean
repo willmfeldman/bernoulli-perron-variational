@@ -10,6 +10,7 @@ public import PerronVariational.Semilinear.BernsteinPhi
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.ContinuousFunctionalCalculus
 import PerronVariational.Semilinear.Profiles
+import Mathlib.Analysis.Calculus.Deriv.Inv
 
 /-!
 # The bound on `z` at its maximum (Step 3, case analysis)

@@ -273,7 +273,7 @@ theorem setIntegral_divergence_eq_integral_chi_mul {U : Set (E d)} (hU : Measura
     · rw [indicator_of_notMem (fun h' ↦ by rw [h'.2] at h0; exact zero_ne_one h0.symm), h0,
         zero_mul]
     · rw [indicator_of_mem (show y ∈ U ∩ {y | χ y = 1} from ⟨hy, h1⟩), h1, one_mul]
-  · rw [indicator_of_notMem (fun h' ↦ hy h'.1),
+  · rw [indicator_of_notMem (fun (h' : y ∈ U ∩ {y | χ y = 1}) ↦ hy h'.1),
       image_eq_zero_of_notMem_tsupport
         (fun h' ↦ hy (hφ (GMTFoundations.tsupport_divergence_subset φ h'))),
       mul_zero]

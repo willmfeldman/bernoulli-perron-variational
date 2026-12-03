@@ -103,15 +103,15 @@ theorem eventually_translation_of_tendstoLpLoc {Ω : Set (E d × ℝ)} (hΩ : Is
     intro n hn
     calc ∫⁻ q in A', ‖f n q - f N q‖ₑ
         ≤ ∫⁻ q in A', (‖f n q - f₀ q‖ₑ + ‖f N q - f₀ q‖ₑ) := lintegral_mono fun q ↦ by
-          rw [enorm_sub_rev (f N q)]
+          rw [eNorm_sub_rev (f N q)]
           calc ‖f n q - f N q‖ₑ = ‖(f n q - f₀ q) + (f₀ q - f N q)‖ₑ := by
                 rw [sub_add_sub_cancel]
-            _ ≤ _ := enorm_add_le _ _
+            _ ≤ _ := eNorm_add_le _ _
       _ = eLpNorm (f n - f₀) 1 (volume.restrict A') +
           eLpNorm (f N - f₀) 1 (volume.restrict A') := by
-          rw [lintegral_add_left' (f := fun q ↦ ‖f n q - f₀ q‖ₑ) ((hfm n).sub hf₀m).enorm,
-            eLpNorm_one_eq_lintegral_enorm ((hfm n).sub hf₀m),
-            eLpNorm_one_eq_lintegral_enorm ((hfm N).sub hf₀m)]
+          rw [lintegral_add_left' (f := fun q ↦ ‖f n q - f₀ q‖ₑ) ((hfm n).sub hf₀m).eNorm,
+            eLpNorm_one_eq_lintegral_eNorm ((hfm n).sub hf₀m),
+            eLpNorm_one_eq_lintegral_eNorm ((hfm N).sub hf₀m)]
           rfl
       _ ≤ ENNReal.ofReal (η / 8) + ENNReal.ofReal (η / 8) := add_le_add (hN n hn) (hN N le_rfl)
       _ = ENNReal.ofReal (η / 4) := by
@@ -131,19 +131,19 @@ theorem eventually_translation_of_tendstoLpLoc {Ω : Set (E d × ℝ)} (hΩ : Is
         ‖f N (p + w) - f N p‖ₑ + ‖f N p - f n p‖ₑ := fun p ↦ by
       calc ‖f n (p + w) - f n p‖ₑ = ‖(f n (p + w) - f N (p + w)) + (f N (p + w) - f N p) +
             (f N p - f n p)‖ₑ := by congr 1; abel
-        _ ≤ _ := (enorm_add_le _ _).trans (add_le_add_left (enorm_add_le _ _) _)
+        _ ≤ _ := (eNorm_add_le _ _).trans (add_le_add_left (eNorm_add_le _ _) _)
     have h1 : ∫⁻ p in A, ‖f n (p + w) - f N (p + w)‖ₑ ≤ ENNReal.ofReal (η / 4) :=
       (setLIntegral_comp_add_le hAm hA'm (fun q ↦ ‖f n q - f N q‖ₑ) w hwm).trans
         (hcauchy n hnN)
     have h3 : ∫⁻ p in A, ‖f N p - f n p‖ₑ ≤ ENNReal.ofReal (η / 4) := by
       refine (lintegral_mono_set (self_subset_cthickening (δ := r) A)).trans ?_
-      refine le_of_eq_of_le (lintegral_congr fun q ↦ enorm_sub_rev (f N q) (f n q)) ?_
+      refine le_of_eq_of_le (lintegral_congr fun q ↦ eNorm_sub_rev (f N q) (f n q)) ?_
       exact hcauchy n hnN
     have h2 := hw N (Finset.mem_range.2 (Nat.lt_succ_self N))
     have hm1 : AEMeasurable (fun p ↦ ‖f n (p + w) - f N (p + w)‖ₑ) (volume.restrict A) :=
-      ((hcont n).sub (hcont N)).enorm.aemeasurable hAm
+      ((hcont n).sub (hcont N)).eNorm.aemeasurable hAm
     have hm2 : AEMeasurable (fun p ↦ ‖f N (p + w) - f N p‖ₑ) (volume.restrict A) :=
-      ((hcont N).sub ((hfc N).mono (hA))).enorm.aemeasurable hAm
+      ((hcont N).sub ((hfc N).mono (hA))).eNorm.aemeasurable hAm
     calc ∫⁻ p in A, ‖f n (p + w) - f n p‖ₑ
         ≤ ∫⁻ p in A, (‖f n (p + w) - f N (p + w)‖ₑ + ‖f N (p + w) - f N p‖ₑ +
             ‖f N p - f n p‖ₑ) := lintegral_mono hsplit
@@ -312,11 +312,11 @@ theorem lintegral_sub_mollify_le {Ω : Set (E d × ℝ)} {e : E d × ℝ → ℝ
         (hcont.mul (LongTime.contDiff_moll k).continuous.continuousOn)
         fun y hy ↦ by simp [moll_eq_zero_of_notMem hy]
     rw [h1, h2, ← integral_sub (hmi.const_mul _) hi2]
-    refine (enorm_integral_le_lintegral_enorm _).trans (le_of_eq ?_)
+    refine (eNorm_integral_le_lintegral_eNorm _).trans (le_of_eq ?_)
     rw [setLIntegral_eq_of_support_subset]
     · refine lintegral_congr fun y ↦ ?_
-      rw [← sub_mul, enorm_mul, enorm_sub_rev, hFdef,
-        Real.enorm_of_nonneg (LongTime.moll_nonneg k y)]
+      rw [← sub_mul, eNorm_mul, eNorm_sub_rev, hFdef,
+        Real.eNorm_of_nonneg (LongTime.moll_nonneg k y)]
     · intro y hy
       by_contra hy'
       exact hy (by simp [hFdef, moll_eq_zero_of_notMem hy'])
@@ -330,7 +330,8 @@ theorem lintegral_sub_mollify_le {Ω : Set (E d × ℝ)} {e : E d × ℝ → ℝ
         (volume.restrict (B ×ˢ cB)) :=
       ContinuousOn.aemeasurable (((hec.comp (continuous_fst.add
         (continuous_snd.prodMk continuous_const)).continuousOn
-        fun q hq ↦ hBΩ q.1 hq.1 q.2 hq.2).sub (hec.comp continuous_fst.continuousOn hB)).enorm)
+        fun q hq ↦ hBΩ q.1 (Set.mem_prod.1 hq).1 q.2 (Set.mem_prod.1 hq).2).sub
+          (hec.comp continuous_fst.continuousOn hB)).eNorm)
         (hBm.prod hcBm)
     have h2 : Measurable (fun q : (E d × ℝ) × E d ↦ ENNReal.ofReal (LongTime.moll d k q.2)) :=
       (ENNReal.continuous_ofReal.comp
@@ -404,7 +405,7 @@ theorem eventually_translation_normSq {Ω : Set (E d × ℝ)} (hΩ : IsOpen Ω)
           ≤ ‖f n (p + w) - f n p‖ * (2 * L' + 1) :=
             mul_le_mul h3 (by linarith) (by positivity) (norm_nonneg _)
         _ = _ := by ring
-    rw [Real.enorm_eq_ofReal_abs, ← ofReal_norm, ← ENNReal.ofReal_mul hc.le]
+    rw [Real.eNorm_eq_ofReal_abs, ← ofReal_norm, ← ENNReal.ofReal_mul hc.le]
     exact ENNReal.ofReal_le_ofReal key
   calc ∫⁻ p in A, ‖‖f n (p + w)‖ ^ 2 - ‖f n p‖ ^ 2‖ₑ
       ≤ ∫⁻ p in A, ENNReal.ofReal (2 * L' + 1) * ‖f n (p + w) - f n p‖ₑ :=
@@ -443,7 +444,7 @@ theorem time_translation_of_nonneg {Ω : Set (E d × ℝ)} (hΩ : IsOpen Ω)
     refine lintegral_congr fun p ↦ ?_
     have : p + ((0 : E d), s) + (0, -s) = p := by ext <;> simp
     simp only [this]
-    rw [enorm_sub_rev]
+    rw [eNorm_sub_rev]
 
 /-- `Q² χ` differences from energy-density differences (pointwise). -/
 theorem abs_sub_le_of_energy {q c₁ c₂ f₁ f₂ m : ℝ} (hm : 0 < m) (hq : m ≤ q) :
@@ -507,7 +508,7 @@ theorem lintegral_time_translate_of_energy {B B' : Set (E d × ℝ)} (hBm : Meas
           (mm (p + (0, s)) - mm p) + (mm p - e p) := by ring
       rw [this]
       exact (abs_add_le _ _).trans (add_le_add_left (abs_add_le _ _) _)
-    simp only [Real.enorm_eq_ofReal_abs]
+    simp only [Real.eNorm_eq_ofReal_abs]
     rw [← ENNReal.ofReal_add (abs_nonneg _) (abs_nonneg _),
       ← ENNReal.ofReal_add (by positivity) (abs_nonneg _),
       ← ENNReal.ofReal_add (by positivity) (abs_nonneg _),
@@ -515,14 +516,14 @@ theorem lintegral_time_translate_of_energy {B B' : Set (E d × ℝ)} (hBm : Meas
     refine ENNReal.ofReal_le_ofReal (h.trans (mul_le_mul_of_nonneg_left ?_ (by positivity)))
     linarith
   have ha1 : AEMeasurable (fun p ↦ ‖e (p + (0, s)) - mm (p + (0, s))‖ₑ) (volume.restrict B) :=
-    (hem.sub (hmmm.comp (measurable_add_const _)).aemeasurable).enorm
+    (hem.sub (hmmm.comp (measurable_add_const _)).aemeasurable).eNorm
   have ha2 : AEMeasurable (fun p ↦ ‖mm (p + (0, s)) - mm p‖ₑ) (volume.restrict B) :=
-    ((hmmm.comp (measurable_add_const _)).sub hmmm).enorm.aemeasurable
+    ((hmmm.comp (measurable_add_const _)).sub hmmm).eNorm.aemeasurable
   have ha3 : AEMeasurable (fun p ↦ ‖mm p - e p‖ₑ) (volume.restrict B) :=
-    (hmmm.aemeasurable.sub he0).enorm
+    (hmmm.aemeasurable.sub he0).eNorm
   have hc1 : ∀ q ∈ B', ‖e q - mm q‖ₑ = ‖e q - mt q‖ₑ := fun q hq ↦ by rw [hmm_eq q hq]
   have hc3 : ∀ q ∈ B', ‖mm q - e q‖ₑ = ‖e q - mt q‖ₑ := fun q hq ↦ by
-    rw [hmm_eq q hq, enorm_sub_rev]
+    rw [hmm_eq q hq, eNorm_sub_rev]
   have hc2 : ∀ p ∈ B, ‖mm (p + (0, s)) - mm p‖ₑ = ‖mt (p + (0, s)) - mt p‖ₑ :=
     fun p hp ↦ by rw [hmm_eq _ (hmemB' p hp), hmm_eq p (hBB' hp)]
   have hI1 : ∫⁻ p in B, ‖e (p + (0, s)) - mm (p + (0, s))‖ₑ ≤ ENNReal.ofReal η₁ := by

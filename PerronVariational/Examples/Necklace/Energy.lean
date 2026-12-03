@@ -126,8 +126,8 @@ theorem memH1_univ_of_locallyLipschitz {w : E d → ℝ} (hw : LocallyLipschitz 
       rw [hev.gradient_eq]
       exact gradient_fun_const x 0
   refine ⟨?_, ?_, hwg⟩
-  · rw [Measure.restrict_univ, ew, memLp_indicator_iff_restrict hm]; exact h1
-  · rw [Measure.restrict_univ, eg, memLp_indicator_iff_restrict hm]; exact h2
+  · rw [Measure.restrict_univ, ew, memLp_indicator_iff_restrict hm.nullMeasurableSet]; exact h1
+  · rw [Measure.restrict_univ, eg, memLp_indicator_iff_restrict hm.nullMeasurableSet]; exact h2
 
 end Indicator
 

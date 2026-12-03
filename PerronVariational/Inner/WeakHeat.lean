@@ -15,6 +15,7 @@ import Mathlib.MeasureTheory.Function.StronglyMeasurable.Inner
 import PerronVariational.Inner.EpsIdentity
 import PerronVariational.Inner.WeakGrad
 import PerronVariational.Semilinear.Calculus
+import Mathlib.Analysis.Calculus.MeanValue
 
 /-!
 # The weak heat equation in `{u > 0}` in the limit ([(4.6)](#AFS:eqn:weakHeat))

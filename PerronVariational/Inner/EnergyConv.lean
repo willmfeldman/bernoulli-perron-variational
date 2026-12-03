@@ -15,6 +15,7 @@ import Mathlib.Tactic.ContinuousFunctionalCalculus
 import PerronVariational.Inner.StrongGrad
 import PerronVariational.Inner.WeakGrad
 import PerronVariational.Semilinear.Profiles
+import Mathlib.Analysis.Calculus.LocalExtr.Basic
 
 /-!
 # [Lemma 4.2](#AFS:lem:strongGrad): strong convergence of the spatial gradients

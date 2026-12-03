@@ -11,6 +11,7 @@ import GMTFoundations.Sobolev.L2Inner
 import Mathlib.Algebra.Order.Ring.Star
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.ContinuousFunctionalCalculus
+import Mathlib.Analysis.Calculus.FDeriv.Measurable
 
 /-!
 # Passage to the limit in the inner-variation identity
@@ -138,8 +139,8 @@ theorem tendsto_integral_mul_of_tendsto_L1 {ι : Type*} {l : Filter ι} {b : X �
     refine h1.trans (le_of_eq ?_)
     rw [integral_const_mul]
     change B * ∫ a, ‖(χ i - χ₀) a‖ ∂μ = _
-    rw [integral_norm_eq_lintegral_enorm ((hχ i).sub hχ₀).1,
-      eLpNorm_one_eq_lintegral_enorm ((hχ i).sub hχ₀).1]
+    rw [integral_norm_eq_lintegral_eNorm ((hχ i).sub hχ₀).1,
+      eLpNorm_one_eq_lintegral_eNorm ((hχ i).sub hχ₀).1]
   · have := ((ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp hc).const_mul B
     simpa using this
 
@@ -359,7 +360,7 @@ theorem paraInnerVar_integral_eq_zero_of_tendsto {Ω : Set (E d × ℝ)} (hΩ : 
     rw [this, integral_indicator hKm, hμΩ]
   have hweak : Tendsto (fun n ↦ ∫ p, s₀ p * w n p ∂μ) atTop (𝓝 (∫ p, s₀ p * w₀ p ∂μ)) := by
     have hφ : MemLp (K.indicator s₀) 2 (volume.restrict Ω) :=
-      (memLp_indicator_iff_restrict hKm).2 (hμΩ ▸ hsg _ hg₀)
+      (memLp_indicator_iff_restrict hKm.nullMeasurableSet).2 (hμΩ ▸ hsg _ hg₀)
     have := hw.2.2 _ hφ
     simp only [hconvw] at this
     exact this

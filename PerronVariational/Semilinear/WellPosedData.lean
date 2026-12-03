@@ -209,7 +209,7 @@ theorem tendsto_eLpNorm_two_of_bound {X Y : Type*} [MeasurableSpace X] {μ : Mea
     have := tendsto_lintegral_filter_of_dominated_convergence' (μ := μ)
       (F := fun ε x ↦ ‖f ε x‖ₑ ^ (2 : ℝ)) (f := fun _ ↦ 0)
       (fun _ ↦ ENNReal.ofReal C ^ (2 : ℝ))
-      (hmeas.mono fun ε h ↦ h.enorm.pow_const _)
+      (hmeas.mono fun ε h ↦ h.eNorm.pow_const _)
       (hbd.mono fun ε h ↦ h.mono fun x hx ↦ by
         rw [← ofReal_norm]
         exact ENNReal.rpow_le_rpow (ENNReal.ofReal_le_ofReal hx) (by norm_num))
@@ -219,7 +219,7 @@ theorem tendsto_eLpNorm_two_of_bound {X Y : Type*} [MeasurableSpace X] {μ : Mea
   rw [ENNReal.zero_rpow_of_pos (by norm_num)] at h3
   refine h3.congr' (hmeas.mono fun ε hε ↦ ?_)
   simp only [Function.comp_apply]
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal two_ne_zero ENNReal.ofNat_ne_top hε]
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal two_ne_zero ENNReal.ofNat_ne_top hε]
   simp
 
 /-- The `L²` part: `|g_ε - g₊| ≤ ε` gives `g_ε → g₊` in `L²(U)`. -/

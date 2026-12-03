@@ -139,7 +139,6 @@ theorem coordEquiv_symm_apply (b : OrthonormalBasis (Fin (n + 1)) ℝ (E (n + 1)
     (p : ℝ × (Fin n → ℝ)) :
     (coordEquiv b).symm p = b.repr.symm (WithLp.toLp 2 (Fin.cons p.1 p.2)) := by
   simp [coordEquiv, OrthonormalBasis.measurableEquiv]
-  rfl
 
 variable {e : E (n + 1)} {b : OrthonormalBasis (Fin (n + 1)) ℝ (E (n + 1))}
 

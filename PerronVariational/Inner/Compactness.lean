@@ -12,6 +12,7 @@ import Mathlib.Tactic.ContinuousFunctionalCalculus
 import Mathlib.Topology.UniformSpace.Ascoli
 import PerronVariational.Inner.ReactionBound
 import PerronVariational.Semilinear.Calculus
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
 # Arzelà–Ascoli compactness for the semilinear approximation
@@ -298,7 +299,7 @@ theorem semilinear_time_equicontinuous (S : Setting d) {β : ℝ → ℝ} (hβ :
           (u (x, s) - u (x, p.2)) := by rw [hadef]; ring
       rw [he]
       refine (abs_add_le _ _).trans (add_le_add ((abs_sub _ _).trans (add_le_add h1 h3)) le_rfl)
-    rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_add (by positivity) (abs_nonneg _)]
+    rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_add (by positivity) (abs_nonneg _)]
     exact ENNReal.ofReal_le_ofReal this
   -- the fundamental theorem of calculus in time
   set I := Ι p.2 s with hIdef
@@ -319,8 +320,8 @@ theorem semilinear_time_equicontinuous (S : Setting d) {β : ℝ → ℝ} (hβ :
         fun τ hτ ↦ ⟨hxU, hIIcc τ hτ⟩
     have h := intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hcont.intervalIntegrable
     rw [← h, ← ofReal_norm, intervalIntegral.norm_integral_eq_norm_integral_uIoc, ofReal_norm]
-    refine (enorm_integral_le_lintegral_enorm _).trans (lintegral_mono fun τ ↦ ?_)
-    rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_mul (by positivity),
+    refine (eNorm_integral_le_lintegral_eNorm _).trans (lintegral_mono fun τ ↦ ?_)
+    rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_mul (by positivity),
       ← ENNReal.ofReal_add (by positivity) (by positivity)]
     refine ENNReal.ofReal_le_ofReal ?_
     have hsq := sq_nonneg (|dₜ u (x, τ)| - lam)

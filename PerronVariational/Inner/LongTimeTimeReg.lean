@@ -461,7 +461,8 @@ theorem eventually_abs_sub_le_window (hU : IsOpen U) (h : IsParaInnerVarSolution
   have hint : ∫ p in closedBall y δ ×ˢ Icc s (a + 1), |w p| ≤
       ∫ p in K' ×ˢ Icc (a - c) (a - c + (c + 1)), |w p| :=
     setIntegral_mono_set ((h.timeDeriv.2.1.integrableOn_compact_subset
-      (fun p hp ↦ ⟨hK'U hp.1, show 0 < p.2 by linarith [hp.2.1]⟩) (hK'.prod isCompact_Icc)).abs)
+      (fun p (hp : p ∈ K' ×ˢ Icc (a - c) (a - c + (c + 1))) ↦
+        ⟨hK'U hp.1, show 0 < p.2 by linarith [hp.2.1]⟩) (hK'.prod isCompact_Icc)).abs)
       (Eventually.of_forall fun _ ↦ abs_nonneg _) (Eventually.of_forall hsub)
   have hT' := hT (a - c) (by linarith)
   rw [Real.dist_eq, sub_zero] at hT'

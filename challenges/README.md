@@ -83,36 +83,29 @@ For local development, `scripts/build-challenges.sh --trusted-all` builds the sa
 
 ## Release verification
 
-The release workflow `.github/workflows/release-comparator.yml` (`scripts/release-comparator.sh`,
-with pinned tool revisions) does the following:
+The release workflow `.github/workflows/release-comparator.yml` (`scripts/release-comparator.sh`)
+runs the toolchain's own `lake comparator`, so there are no separate tool revisions to pin: the Lean
+toolchain in `lean-toolchain` is the tool pin. It does the following:
 1. validates the challenge inventory against `formalization.yaml`;
 2. builds the library and the workspace's trusted modules (`Vocabulary`, `Challenge`) outside the
    sandbox, on a standard GitHub-hosted Linux runner;
-3. runs Comparator in its sandbox on the workspace;
-4. uploads an attestation, which records the tool revisions, the results and the
-   sandbox caveats.
+3. runs `lake comparator --paranoid` on the workspace, in Lake's bubblewrap sandbox. Besides Lean's
+   kernel, every external checker bundled with the toolchain must accept the solution;
+4. uploads an attestation, which records the toolchain, the results and the logs.
 
-It never builds `Solution` before Comparator processes it.
-
-Pinned tools (`scripts/release-comparator.sh`, mirrored in `formalization.yaml`), with Lean
-`v4.35.0-rc3` and Mathlib `v4.35.0-rc3`:
-- Comparator `fd5d5bcf14177b187f66d4502071268d877887c3`;
-- lean4export `66f1fb4bc256072069767fce52d39480e4524869`;
-- landrun `811cfff51ceaf3d9843708aa6d22e9b84ccac8b4`.
+It never builds `Solution` before the comparator processes it.
 
 ### Recorded acceptance
 
-The release Comparator workflow accepted the `main-results` workspace before this release, on a
-standard GitHub-hosted Linux runner, with Lean `v4.35.0-rc3`, Mathlib `c55e6e7`, Comparator
-`fd5d5bc`, `landrun` `811cfff`, and `lean4export` `66f1fb4`. The run was on a release candidate
-with the same challenge, vocabulary and solution files; its library differed from this release
-only in documentation comments.
+The release comparator workflow accepted the `main-results` workspace before this release, on a
+standard GitHub-hosted Linux runner, with Lean `v4.36.0` and Mathlib `fc4f59e`, running
+`lake comparator --paranoid` (Lean's kernel and every external checker bundled with the toolchain).
+The run was on a release candidate that differs from this release only in this file.
 
 | Theorems | Statement comparison and kernel check | Axioms |
 |---|---|---|
 | `challenge_main_smallest`, `challenge_main_largest`, `challenge_corollary_2d_smallest`, `challenge_corollary_2d_largest`, `challenge_necklace_example` | PASS | `propext`, `Classical.choice`, `Quot.sound` only |
 
 The GitHub release carries the attestation artifact from running this workflow on the release
-commit itself: commit and tree hashes, toolchain and tool revisions, results, and
-complete logs. Comparator ran under `landrun` without the additional `systemd-run` containment
-that upstream recommends for a full adversarial guarantee.
+commit itself: commit and tree hashes, toolchain, results, and complete logs. The comparator ran in
+Lake's bubblewrap sandbox.

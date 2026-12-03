@@ -7,6 +7,7 @@ module
 
 public import PerronVariational.Defs.Parabolic
 import Mathlib.Topology.UrysohnsLemma
+import Mathlib.Analysis.Calculus.FDeriv.Measurable
 
 /-!
 # Measurability and local bounds for the spatial gradient

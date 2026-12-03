@@ -1,8 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this Lean formalization, please cite it using this metadata, and cite the paper it formalizes (listed under references)."
 title: "bernoulli-perron-variational: variational properties of Perron's extremal solutions in the Bernoulli one-phase problem, in Lean"
-version: "0.3.0"
-date-released: "2026-10-23"
+version: "0.4.0"
+doi: "10.5281/zenodo.23693641"
+date-released: "2026-12-02"
 license: "Apache-2.0"
 repository-code: "https://github.com/willmfeldman/bernoulli-perron-variational"
 authors:

@@ -79,7 +79,7 @@ theorem hasC2Boundary_ball (x : E d) {r : ℝ} (hr : 0 < r) : HasC2Boundary (bal
     linarith
 
 /-- The standing setting restricted to a ball `B_r(x)` with `B̄_r(x) ⊆ U` (same `Q`, bounds). -/
-def Setting.restrictBall (S : Setting d) (x : E d) {r : ℝ} (hr : 0 < r)
+noncomputable def Setting.restrictBall (S : Setting d) (x : E d) {r : ℝ} (hr : 0 < r)
     (hB : closedBall x r ⊆ S.U) : Setting d where
   U := ball x r
   Q := S.Q

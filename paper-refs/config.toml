@@ -10,7 +10,7 @@ aliases = ["AFS", "Abedin"]
 references = { "v1" = "paper-refs/AFS-v1.json" }
 
 [papers.AFS.decisions."v1->v2"]
-reviewed = "8eec0e2"
+reviewed = "31f10ef"
 accept_moved = ["s.largest-sub-nondegen", "p.semilinear-wellposed", "f.necklace", "subsec:paraInnerVar"]
 retarget = { "eqn:statToPara" = "r.statToPara", "l.downward" = "p.downward", "l.subsolution-limit" = "p.subsolution-limit", "l.supersolution-limit" = "p.supersolution-limit" }
 

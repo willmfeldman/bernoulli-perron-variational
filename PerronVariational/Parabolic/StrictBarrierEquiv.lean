@@ -20,13 +20,14 @@ solutions in the Bernoulli one-phase problem*, arXiv:2609.14981, before
 (`IsClassicalStrictParaSubWith`, `IsClassicalStrictParaSuperWith`). The dependency
 bernoulli-parabolic-comparison, which proves the comparison principle
 [Theorem 3.7](#AFS:t.comparison), uses the pointwise form: `∂ₜφ - Δφ < 0` on
-`\overline{{φ > 0}} ∩ (V̄ × [a, b])` and `|∇φ| > Q` on `∂{φ > 0} ∩ (V̄ × [a, b])` (resp. the reverse
-inequalities).
+`\overline{{φ > 0}} ∩ (V̄ × [a, b])` and `|∇φ| > Q` on `∂{φ > 0} ∩ (V̄ × [a, b])`; for
+supersolutions, `∂ₜφ - Δφ > 0` and `0 < |∇φ| < Q` (the free-boundary gradient is nonzero).
 
 ## Main results
 
 * `IsClassicalStrictParaSubWith.toBPC`, `IsClassicalStrictParaSuperWith.toBPC`: a uniform barrier
-  is a pointwise barrier when `Q > 0` on `V̄`.
+  is a pointwise barrier when `Q > 0` on `V̄` (for supersolutions, also when `∇φ ≠ 0` on
+  `∂{φ > 0} ∩ (V̄ × [a, b])`; the uniform class does not require this).
 * `IsClassicalStrictParaSubWith.add_const`, `IsClassicalStrictParaSuperWith.add_const`: `φ + c`
   is again a uniform barrier, with `a₀ - |c|`, for `|c| < a₀` (the paper's "`φ - δ` is still a
   smooth strict supersolution", [Proposition 5.3](#AFS:p.semilinear-limit-viscosity), Steps 1–2).
@@ -196,9 +197,10 @@ theorem IsClassicalStrictParaSubWith.toBPC (h : IsClassicalStrictParaSubWith Q �
     exact (pow_lt_pow_iff_left₀ hQp.le (norm_nonneg _) two_ne_zero).1 hlt
 
 /-- A uniform strict supersolution is a pointwise one (the dependency's notion) when `Q > 0` on
-`V̄`. -/
+`V̄` and `∇φ ≠ 0` on `∂{φ > 0} ∩ (V̄ × [a, b])`. -/
 theorem IsClassicalStrictParaSuperWith.toBPC
-    (h : IsClassicalStrictParaSuperWith Q φ V a b a₀ δ₀) (hQ : ∀ x ∈ closure V, 0 < Q x) :
+    (h : IsClassicalStrictParaSuperWith Q φ V a b a₀ δ₀) (hQ : ∀ x ∈ closure V, 0 < Q x)
+    (hnd : ∀ p ∈ frontier {q | 0 < φ q} ∩ (closure V ×ˢ Icc a b), gradₓ φ p ≠ 0) :
     BernoulliComparison.IsClassicalStrictParaSuper Q φ V a b := by
   have hc := h.contDiff.continuous
   refine ⟨h.contDiff, fun p hp ↦ ?_, fun p hp ↦ ?_⟩
@@ -206,7 +208,8 @@ theorem IsClassicalStrictParaSuperWith.toBPC
     have h0 : 0 ≤ φ p := closure_lt_subset_le continuous_const hc hp.1
     have := h.heat p ⟨show -a₀ < φ p by linarith [h.a₀_pos], hp.2⟩
     linarith [h.δ₀_pos]
-  · change ‖gradₓ φ p‖ < Q p.1
+  · refine ⟨norm_pos_iff.2 (hnd p hp), ?_⟩
+    change ‖gradₓ φ p‖ < Q p.1
     have h0 : φ p = 0 := by
       rw [(isOpen_lt continuous_const hc).frontier_eq] at hp
       exact le_antisymm (not_lt.1 hp.1.2) (closure_lt_subset_le continuous_const hc hp.1.1)
@@ -332,7 +335,7 @@ theorem exists_isClassicalStrictParaSubWith_of_nonneg (hφ : ContDiff ℝ ∞ φ
   have hheat : Continuous fun p ↦ dₜ φ p - lapₓ φ p :=
     (continuous_dₜ hφ1).sub (continuous_lapₓ hφ2)
   have hQK : ContinuousOn (fun p : E d × ℝ ↦ Q p.1 ^ 2) K :=
-    (hQ.comp continuousOn_fst fun p hp ↦ hp.1).pow 2
+    (hQ.comp continuousOn_fst fun p (hp : p ∈ closure V ×ˢ Icc a b) ↦ hp.1).pow 2
   obtain ⟨a₁, ha₁, m₁, hm₁, hmar₁⟩ := exists_margin_of_nonneg (f := φ)
     (F := fun p ↦ -(dₜ φ p - lapₓ φ p)) hK hφ.continuous.continuousOn
     hheat.neg.continuousOn fun p hp h0 ↦ by linarith [h1 p hp h0]
@@ -383,7 +386,7 @@ theorem exists_isClassicalStrictParaSuperWith_of_nonneg (hφ : ContDiff ℝ ∞ 
   have hheat : Continuous fun p ↦ dₜ φ p - lapₓ φ p :=
     (continuous_dₜ hφ1).sub (continuous_lapₓ hφ2)
   have hQK : ContinuousOn (fun p : E d × ℝ ↦ Q p.1 ^ 2) K :=
-    (hQ.comp continuousOn_fst fun p hp ↦ hp.1).pow 2
+    (hQ.comp continuousOn_fst fun p (hp : p ∈ closure V ×ˢ Icc a b) ↦ hp.1).pow 2
   obtain ⟨a₁, ha₁, m₁, hm₁, hmar₁⟩ := exists_margin_of_nonneg (f := φ)
     (F := fun p ↦ dₜ φ p - lapₓ φ p) hK hφ.continuous.continuousOn hheat.continuousOn h1
   obtain ⟨a₂, ha₂, m₂, hm₂, hmar₂⟩ := exists_margin_of_nonneg (f := fun p ↦ -|φ p|)
@@ -617,13 +620,14 @@ theorem exists_regularization_super {U : Set (E d)} {Q : E d → ℝ} (hU : IsOp
     (continuous_dₜ hφ1).sub (continuous_lapₓ hφ2)
   have hUo : IsOpen (U ×ˢ (univ : Set ℝ)) := hU.prod isOpen_univ
   have hgc : ContinuousOn (fun p : E d × ℝ ↦ Q p.1 - ‖gradₓ φ p‖) (U ×ˢ univ) :=
-    (hQ.comp continuousOn_fst fun p hp ↦ hp.1).sub (continuous_gradₓ hφ1).norm.continuousOn
+    (hQ.comp continuousOn_fst fun p (hp : p ∈ U ×ˢ univ) ↦ hp.1).sub
+      (continuous_gradₓ hφ1).norm.continuousOn
   have hKU : K ⊆ U ×ˢ univ := fun p hp ↦ ⟨hVU hp.1, mem_univ _⟩
   obtain ⟨m, hm, hmle⟩ := exists_pos_le_of_isCompact (hK.inter_left isClosed_closure)
     hheat.continuousOn fun p hp ↦ h1 p hp
   obtain ⟨g, hg, hgle⟩ := exists_pos_le_of_isCompact (hK.inter_left isClosed_frontier)
     (hgc.mono fun p hp ↦ hKU hp.2) fun p hp ↦ by
-      have : ‖gradₓ φ p‖ < Q p.1 := h2 p hp
+      have : ‖gradₓ φ p‖ < Q p.1 := (h2 p hp).2
       linarith
   set N₀ := {p | m / 2 < dₜ φ p - lapₓ φ p} with hN₀_def
   set G := (U ×ˢ univ) ∩ (fun p : E d × ℝ ↦ Q p.1 - ‖gradₓ φ p‖) ⁻¹' Ioi (g / 2) with hG_def
@@ -675,8 +679,10 @@ theorem IsClassicalStrictParaSub.toBPC (h : IsClassicalStrictParaSub Q φ V a b)
   h.choose_spec.choose_spec.toBPC hQ
 
 theorem IsClassicalStrictParaSuper.toBPC (h : IsClassicalStrictParaSuper Q φ V a b)
-    (hQ : ∀ x ∈ closure V, 0 < Q x) : BernoulliComparison.IsClassicalStrictParaSuper Q φ V a b :=
-  h.choose_spec.choose_spec.toBPC hQ
+    (hQ : ∀ x ∈ closure V, 0 < Q x)
+    (hnd : ∀ p ∈ frontier {q | 0 < φ q} ∩ (closure V ×ˢ Icc a b), gradₓ φ p ≠ 0) :
+    BernoulliComparison.IsClassicalStrictParaSuper Q φ V a b :=
+  h.choose_spec.choose_spec.toBPC hQ hnd
 
 /-- Where `φ ≥ 0` (in `V̄ × [a, b]`), a strict subsolution has `∂ₜφ - Δφ < 0`. -/
 theorem IsClassicalStrictParaSub.heat_neg (h : IsClassicalStrictParaSub Q φ V a b)

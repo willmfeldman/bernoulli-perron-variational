@@ -238,7 +238,8 @@ theorem continuousOn_lapₓ (hQ : ContinuousOn Q U) (hβ : Continuous β)
 theorem continuousOn_dq (hu : IsSemilinearSolution U Q β ε g u) (hh : 0 ≤ h) :
     ContinuousOn (dq u h) (closure U ×ˢ Ici 0) :=
   (hu.1.comp (by fun_prop : Continuous fun p : E d × ℝ ↦ (p.1, p.2 + h)).continuousOn
-    fun p hp ↦ ⟨hp.1, by have := hp.2; simp only [mem_Ici] at this ⊢; linarith⟩).sub hu.1
+    fun p (hp : p ∈ closure U ×ˢ Ici 0) ↦
+      ⟨hp.1, by have := hp.2; simp only [mem_Ici] at this ⊢; linarith⟩).sub hu.1
 
 theorem dq_eq_zero_of_mem_frontier (hu : IsSemilinearSolution U Q β ε g u) (hh : 0 ≤ h)
     {x : E d} (hx : x ∈ frontier U) {t : ℝ} (ht : 0 ≤ t) : dq u h (x, t) = 0 := by
@@ -248,7 +249,8 @@ theorem dq_eq_zero_of_mem_frontier (hu : IsSemilinearSolution U Q β ε g u) (hh
 theorem continuousOn_dqGrad (hu : IsSemilinearSolution U Q β ε g u) (hh : 0 ≤ h) :
     ContinuousOn (dqGrad u h) (U ×ˢ Ioi 0) :=
   (hu.2.1.2.2.1.comp (by fun_prop : Continuous fun p : E d × ℝ ↦ (p.1, p.2 + h)).continuousOn
-    fun p hp ↦ ⟨hp.1, by have := hp.2; simp only [mem_Ioi] at this ⊢; linarith⟩).sub hu.2.1.2.2.1
+    fun p (hp : p ∈ U ×ˢ Ioi 0) ↦
+      ⟨hp.1, by have := hp.2; simp only [mem_Ioi] at this ⊢; linarith⟩).sub hu.2.1.2.2.1
 
 theorem continuousOn_avgGrad (hU : IsOpen U) (hu : IsSemilinearSolution U Q β ε g u)
     (hh : 0 ≤ h) : ContinuousOn (avgGrad u h) (U ×ˢ Ioi 0) :=

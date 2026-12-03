@@ -110,8 +110,8 @@ procedure.
 
 - Ordinary CI only elaborates these files.
 - The release workflow `.github/workflows/release-comparator.yml` (`scripts/release-comparator.sh`)
-  establishes exact statement equality and the permitted-axiom check. It runs Comparator with
-  pinned tool revisions and uploads an attestation.
+  establishes exact statement equality and the permitted-axiom check. It runs the toolchain's
+  `lake comparator --paranoid` and uploads an attestation.
 
 The result of the release run is recorded in [`challenges/README.md`](challenges/README.md).
 
@@ -120,29 +120,29 @@ The result of the release run is recorded in [`challenges/README.md`](challenges
 The toolchain and dependencies are pinned in `lean-toolchain`, `lakefile.toml` and
 `lake-manifest.json`:
 
-- Lean `v4.35.0-rc3`;
-- Mathlib `v4.35.0-rc3` (commit `c55e6e7`),
+- Lean `v4.36.0`;
+- Mathlib `v4.36.0` (commit `fc4f59e`),
   [leanprover-community/mathlib4](https://github.com/leanprover-community/mathlib4);
-- viscosity-solution-theory `v0.4.0` (Lake package `viscosity_solns`),
+- viscosity-solution-theory `v0.5.0` (Lake package `viscosity_solns`),
   [willmfeldman/viscosity-solution-theory](https://github.com/willmfeldman/viscosity-solution-theory):
   viscosity solutions, Perron's method and Weyl's lemma. It pulls in
-  aleksandrov-differentiability `v0.4.0`,
+  aleksandrov-differentiability `v0.5.0`,
   [willmfeldman/aleksandrov-differentiability](https://github.com/willmfeldman/aleksandrov-differentiability);
-- parabolic-basic-theory `v0.3.0` (Lake package `parabolic_basic_theory`),
+- parabolic-basic-theory `v0.4.0` (Lake package `parabolic_basic_theory`),
   [willmfeldman/parabolic-basic-theory](https://github.com/willmfeldman/parabolic-basic-theory):
   semilinear parabolic well-posedness and comparison;
-- bernoulli-parabolic-comparison `v0.3.0` (Lake package `bernoulli_parabolic_comparison`),
+- bernoulli-parabolic-comparison `v0.5.0` (Lake package `bernoulli_parabolic_comparison`),
   [willmfeldman/bernoulli-parabolic-comparison](https://github.com/willmfeldman/bernoulli-parabolic-comparison):
   strict comparison for the parabolic one-phase problem;
-- elliptic-bernoulli-foundations `v0.4.0` (Lake package `elliptic_bernoulli_foundations`),
+- elliptic-bernoulli-foundations `v0.6.0` (Lake package `elliptic_bernoulli_foundations`),
   [willmfeldman/elliptic-bernoulli-foundations](https://github.com/willmfeldman/elliptic-bernoulli-foundations):
   obstacle problems, energy perturbations, the Lipschitz estimate, non-degeneracy, flatness
-  regularity and the planar classification. It pulls in elliptic-schauder-theory `v0.1.0`,
+  regularity and the planar classification. It pulls in elliptic-schauder-theory `v0.2.1`,
   [willmfeldman/elliptic-schauder-theory](https://github.com/willmfeldman/elliptic-schauder-theory);
-- gmt-foundations `v0.3.0` (Lake package `gmt_foundations`),
+- gmt-foundations `v0.4.0` (Lake package `gmt_foundations`),
   [willmfeldman/gmt-foundations](https://github.com/willmfeldman/gmt-foundations): Sobolev and BV
   compactness, De Giorgi iteration;
-- bernoulli-rectifiability `v0.4.2` (Lake package `inner_variational`),
+- bernoulli-rectifiability `v0.5.0` (Lake package `inner_variational`),
   [willmfeldman/bernoulli-rectifiability](https://github.com/willmfeldman/bernoulli-rectifiability):
   the Kriventsov–Weiss theory for a Lipschitz coefficient.
 

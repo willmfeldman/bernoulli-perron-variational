@@ -98,7 +98,7 @@ theorem memH1Loc_of_memH1 {U : Set (E d)} {f : E d → ℝ} {G : E d → E d} (h
 theorem memLp_two_of_ae_eq_zero_off {F : Type*} [NormedAddCommGroup F] {S : Set (E d)}
     (hS : MeasurableSet S) {f : E d → F} (hf : MemLp f 2 (volume.restrict S))
     (h0 : ∀ᵐ x, x ∉ S → f x = 0) : MemLp f 2 volume := by
-  refine ((memLp_indicator_iff_restrict hS).2 hf).ae_eq ?_
+  refine ((memLp_indicator_iff_restrict hS.nullMeasurableSet).2 hf).ae_eq ?_
   filter_upwards [h0] with x hx
   by_cases hxS : x ∈ S
   · rw [indicator_of_mem hxS]

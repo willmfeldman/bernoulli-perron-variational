@@ -8,6 +8,7 @@ module
 public import PerronVariational.Basic.Setting
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import PerronVariational.Semilinear.Calculus
+import Mathlib.Analysis.Calculus.LocalExtr.Basic
 
 /-!
 # Directional derivatives of smooth functions (calculus for the Bernstein argument)

@@ -7,6 +7,10 @@ module
 
 public import PerronVariational.Defs.Semilinear
 public import PerronVariational.Semilinear.AutonomousODE
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Analysis.Calculus.Deriv.Mul
 
 /-!
 # One-dimensional sub- and supersolution profiles

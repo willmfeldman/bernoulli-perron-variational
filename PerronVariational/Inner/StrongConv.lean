@@ -14,6 +14,7 @@ import Mathlib.MeasureTheory.Function.StronglyMeasurable.Inner
 import PerronVariational.Inner.EnergyConv
 import PerronVariational.Inner.StrongGrad
 import PerronVariational.Inner.WeakGrad
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 /-!
 # [Lemma 4.2](#AFS:lem:strongGrad): strong `L²_loc` convergence of the spatial gradients
@@ -76,7 +77,7 @@ theorem memLp_two_of_bound_of_compact {Ω L : Set (E d × ℝ)} (hL : IsCompact 
   have heq : L.indicator f = f := indicator_eq_self.2 fun p hp ↦ by
     by_contra h
     exact hp (h0 p h)
-  rw [← heq, memLp_indicator_iff_restrict hLm]
+  rw [← heq, memLp_indicator_iff_restrict hLm.nullMeasurableSet]
   have : IsFiniteMeasure ((volume.restrict Ω).restrict L) :=
     isFiniteMeasure_restrict.2 ((Measure.restrict_apply_le _ _).trans_lt hL.measure_lt_top).ne
   exact MemLp.of_bound hm.restrict C (ae_restrict_of_forall_mem hLm hb)

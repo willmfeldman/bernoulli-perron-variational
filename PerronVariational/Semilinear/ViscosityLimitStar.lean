@@ -150,7 +150,7 @@ theorem exists_extend_cyl {Eset : Set (E d × ℝ)} (hE : IsClosed Eset)
   have hc2 : ContinuousOn (fun q : E d × ℝ ↦ ‖gradₓ φ q‖ ^ 2 - (1 - δ₀ / 2) * S.Q q.1 ^ 2)
       (closure S.U ×ˢ univ) :=
     ((continuous_gradₓ hφ1).norm.pow 2).continuousOn.sub (continuousOn_const.mul
-      ((hLip.continuousOn.comp continuous_fst.continuousOn fun q hq ↦ hq.1).pow 2))
+      ((hLip.continuousOn.comp continuous_fst.continuousOn fun q hq ↦ (Set.mem_prod.1 hq).1).pow 2))
   obtain ⟨b₂, hb₂, h₂⟩ := exists_gt_forall_notMem_cyl hVb
     (B := ({q | |φ q| ≤ a₀ / 2} ∩ (closure S.U ×ˢ univ)) ∩
       (fun q : E d × ℝ ↦ ‖gradₓ φ q‖ ^ 2 - (1 - δ₀ / 2) * S.Q q.1 ^ 2) ⁻¹' Ici 0)

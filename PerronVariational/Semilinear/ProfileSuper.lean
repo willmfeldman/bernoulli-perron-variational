@@ -8,6 +8,11 @@ module
 public import PerronVariational.Defs.Semilinear
 public import PerronVariational.Semilinear.AutonomousODE
 import PerronVariational.Semilinear.Profiles
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-!
 # The supersolution profile ([Lemma 3.10](#AFS:l.profile-super))

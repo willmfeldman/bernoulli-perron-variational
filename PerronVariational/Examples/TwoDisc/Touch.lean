@@ -8,6 +8,8 @@ module
 public import PerronVariational.Defs.Stationary
 public import PerronVariational.Stationary.ViscosityJet
 public import Mathlib.Analysis.Calculus.Deriv.Slope
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.LocalExtr.Basic
 
 /-!
 # Touching lemmas for explicit viscosity solutions

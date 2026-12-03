@@ -151,7 +151,7 @@ theorem perimeter_slices (S : Setting d) (Cper : ℝ → ℝ → ℝ) :
     (S.isBounded.subset (innerSet_subset U k)).isCompact_closure
   have hKU : ∀ k, closure (innerSet U k) ⊆ U := by
     intro k
-    refine (closure_minimal (fun x hx ↦ hx.2.le)
+    refine (closure_minimal (fun x (hx : x ∈ innerSet U k) ↦ hx.2.le)
       (isClosed_le continuous_const (continuous_infDist_pt _))).trans fun x hx ↦ ?_
     by_contra hxU
     have h0 : infDist x Uᶜ = 0 := infDist_zero_of_mem hxU

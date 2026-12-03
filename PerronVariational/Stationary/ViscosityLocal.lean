@@ -10,6 +10,7 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Order.CompletePartialOrder
 import PerronVariational.Semilinear.Calculus
 import PerronVariational.Stationary.ViscosityJet
+import Mathlib.Analysis.Calculus.MeanValue
 
 /-!
 # Locality of viscosity solutions and [Lemma 2.8](#AFS:l.local-minimality)

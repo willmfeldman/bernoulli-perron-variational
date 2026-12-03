@@ -498,7 +498,7 @@ theorem twoPlane_not_upwardMinimizer {α : ℝ} (hα : 0 < α) {e : E d} (he : �
     have hsupp : HasCompactSupport P :=
       HasCompactSupport.intro (isCompact_closedBall 0 1) hP0
     have hpos : 0 < ∫ x, P x :=
-      hPc.integral_pos_of_hasCompactSupport_nonneg_nonzero hsupp hPnn
+      hPc.integral_pos_of_hasCompactSupport_nonneg_ne_zero hsupp hPnn
         (x := (1 / 2 : ℝ) • e) (by
           have : ‖(1 / 2 : ℝ) • e‖ = 1 / 2 := by rw [norm_smul, he]; norm_num
           simp only [hPdef, this, real_inner_smul_left, real_inner_self_eq_norm_sq, he]

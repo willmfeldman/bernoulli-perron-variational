@@ -100,7 +100,7 @@ theorem exists_good_time (a : ℝ) {N : Set ℝ} (hN : volume N = 0) (f : ℕ �
         rw [hμN]
         gcongr
         exact (measure_iUnion_le _).trans
-          (ENNReal.tsum_le_tsum fun k ↦ measure_lt_mul_lintegral_le μ (hf k) k)
+          (tsum_le_tsum fun k ↦ measure_lt_mul_lintegral_le μ (hf k) k)
       _ < 1 := by rw [zero_add]; exact tsum_inv_two_pow_add_two_lt_one
   have hμI : μ (Ioo a (a + 1)) = 1 := by
     simp [μ, Real.volume_Ioo]

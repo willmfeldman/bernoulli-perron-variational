@@ -370,7 +370,7 @@ theorem translation_of_space_time {Ω : Set (E d × ℝ)} (hΩ : IsOpen Ω) {f :
     calc ‖f n (p + (0, w.2) + (w.1, 0)) - f n p‖ₑ
         = ‖(f n (p + (0, w.2) + (w.1, 0)) - f n (p + (0, w.2))) +
             (f n (p + (0, w.2)) - f n p)‖ₑ := by ring_nf
-      _ ≤ _ := enorm_add_le _ _
+      _ ≤ _ := eNorm_add_le _ _
   have hmemA' : ∀ p ∈ A, p + (0, w.2) ∈ A' := fun p hp ↦
     mem_cthickening_of_dist_le _ p r A hp (by
       rw [dist_eq_norm, add_sub_cancel_left, Prod.norm_def, norm_zero, Real.norm_eq_abs]
@@ -386,7 +386,7 @@ theorem translation_of_space_time {Ω : Set (E d × ℝ)} (hΩ : IsOpen Ω) {f :
           ∫⁻ p in A, ‖f n (p + (0, w.2)) - f n p‖ₑ := by
         refine lintegral_add_right' _ (ContinuousOn.aemeasurable ?_ hAm)
         exact (((hfc n).comp (continuous_add_const _).continuousOn fun p hp ↦
-          hrΩ (hmemA' p hp)).sub ((hfc n).mono hA)).enorm
+          hrΩ (hmemA' p hp)).sub ((hfc n).mono hA)).eNorm
     _ ≤ ENNReal.ofReal (η / 2) + ENNReal.ofReal (η / 2) :=
         add_le_add (hshift.trans (h₁ n w.1 hw1)) (h₂ n w.2 hw2)
     _ = ENNReal.ofReal η := by
@@ -526,7 +526,7 @@ theorem chiEps_space_translation (S : Setting d) (hβ : IsReactionProfile β)
     have h1 := abs_chiEps_add_sub_le S.isOpen hβ (hε n) (hv n).2.1 (p := p) (h := h)
       (fun ρ hρ ↦ hrΩ (hsegA p hp ρ hρ)) (L := L')
       (fun ρ hρ ↦ (hLn n hn _ (hsegA p hp ρ hρ)).trans (le_max_left _ _))
-    rw [Real.enorm_eq_ofReal_abs]
+    rw [Real.eNorm_eq_ofReal_abs]
     refine (ENNReal.ofReal_le_ofReal h1).trans (le_of_eq ?_)
     have hmaps : MapsTo (fun ρ : ℝ ↦ p + ρ • ((h, 0) : E d × ℝ)) (Icc 0 1) (UInf S.U) :=
       fun ρ hρ ↦ hrΩ (hsegA p hp ρ hρ)

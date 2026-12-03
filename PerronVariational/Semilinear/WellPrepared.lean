@@ -9,6 +9,7 @@ public import PerronVariational.Semilinear.ProfileSuper
 public import PerronVariational.Defs.Stationary
 public import PerronVariational.Semilinear.Profiles
 import PerronVariational.Semilinear.Calculus
+import Mathlib.Analysis.Calculus.LocalExtr.Basic
 
 /-!
 # Well-prepared data ([Lemma 3.11](#AFS:l.well-prepared))

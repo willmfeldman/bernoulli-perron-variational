@@ -113,7 +113,7 @@ theorem lipschitzOnWith_of_norm_gradient_le {s : Set (E d)} {f : E d → ℝ} {L
     have hline : LipschitzWith ‖v‖₊ (fun τ : ℝ ↦ a + y + τ • v) :=
       LipschitzWith.of_dist_le_mul fun τ σ ↦ by
         rw [dist_eq_norm, dist_eq_norm, show a + y + τ • v - (a + y + σ • v) = (τ - σ) • v by
-          rw [sub_smul]; abel, norm_smul, mul_comm, coe_nnnorm]
+          rw [sub_smul]; abel, norm_smul, mul_comm, coe_nnNorm]
     have hgL : LipschitzOnWith (C * ‖v‖₊) g (uIcc 0 1) :=
       hC.comp hline.lipschitzOnWith fun τ hτ ↦
         hmemK y hy τ (by simpa [uIcc_of_le zero_le_one] using hτ)

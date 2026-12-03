@@ -271,7 +271,7 @@ theorem memLp_two_of_continuousOn_of_zero {K : Set (E d × ℝ)} (hK : IsCompact
     {g : E d × ℝ → ℝ} (hg : ContinuousOn g K) (h0 : ∀ p ∉ K, g p = 0) : MemLp g 2 volume := by
   have hKm : MeasurableSet K := hK.isClosed.measurableSet
   have heq : K.indicator g = g := indicator_eq_self.2 fun p hp ↦ by_contra fun h ↦ hp (h0 p h)
-  rw [← heq, memLp_indicator_iff_restrict hKm]
+  rw [← heq, memLp_indicator_iff_restrict hKm.nullMeasurableSet]
   have : IsFiniteMeasure (volume.restrict K) := isFiniteMeasure_restrict.2 hK.measure_lt_top.ne
   obtain ⟨C, hC⟩ := hK.exists_bound_of_continuousOn hg
   exact MemLp.of_bound (hg.aestronglyMeasurable hKm) C ((ae_restrict_iff' hKm).2 (ae_of_all _ hC))
@@ -384,7 +384,8 @@ theorem semilinear_weightedPerimeterEst (S : Setting d) {β : ℝ → ℝ} (hβ 
   set A : E d × ℝ → ℝ := K.indicator (fun _ ↦ (1 : ℝ)) with hAdef
   set g₁ : E d × ℝ → ℝ := fun p ↦ ‖gradₓ η p‖ with hg₁def
   set g₂ : E d × ℝ → ℝ := K.indicator (fun p ↦ |dₜ u p|) with hg₂def
-  have hA : MemLp A 2 volume := memLp_indicator_const 2 hKm 1 (Or.inr hKc.measure_lt_top.ne)
+  have hA : MemLp A 2 volume :=
+    memLp_indicator_const 2 hKm.nullMeasurableSet 1 (Or.inr hKc.measure_lt_top.ne)
   have hg₁ : MemLp g₁ 2 volume := memLp_two_of_continuousOn_of_zero hKc
     (continuous_gradₓ hηC).norm.continuousOn fun p hp ↦ by simp [hg₁def, hgη0 p hp]
   have hηm : MemLp η 2 volume :=

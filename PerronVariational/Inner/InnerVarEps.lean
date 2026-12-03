@@ -492,7 +492,7 @@ theorem semilinear_innerVar_identity (S : Setting d) {β : ℝ → ℝ} (hβ : I
   obtain ⟨LQ', hLQ'⟩ := S.lip
   have hRc : ContinuousOn (fun p ↦ S.Q p.1 ^ 2 * betaEps β ε (u p)) Ω :=
     ((hLQ'.continuousOn.comp continuous_fst.continuousOn
-      (fun p hp ↦ subset_closure hp.1)).pow 2).mul
+      (fun p hp ↦ subset_closure (Set.mem_prod.1 hp).1)).pow 2).mul
       ((hβ.continuous_betaEps ε).comp_continuousOn hsol.1)
   have hlapc : ContinuousOn (lapₓ u) Ω :=
     (hsol.2.2.2.2.2.1.add hRc).congr fun p hp ↦ by

@@ -78,11 +78,11 @@ theorem tendstoLpLoc_one_of_tendsto_integral_abs {U : Set (E d)} (hU : IsOpen U)
     have hint : Integrable (fun y ↦ χ (x₀ + r k • y) - χ₀ y) (volume.restrict K) :=
       IntegrableOn.of_bound hK.measure_lt_top (hmeas k).aestronglyMeasurable 1
         (ae_restrict_of_forall_mem hK.measurableSet hbd)
-    rw [eLpNorm_one_eq_lintegral_enorm
+    rw [eLpNorm_one_eq_lintegral_eNorm
       (show AEStronglyMeasurable ((fun y ↦ χ (x₀ + r k • y)) - χ₀) (volume.restrict K) from
         (hmeas k).aestronglyMeasurable)]
     simp only [Pi.sub_apply]
-    rw [← ofReal_integral_norm_eq_lintegral_enorm hint]
+    rw [← ofReal_integral_norm_eq_lintegral_eNorm hint]
     simp only [Real.norm_eq_abs]
   refine Tendsto.congr' (EventuallyEq.symm heq) ?_
   simpa using (ENNReal.tendsto_ofReal (hlim K hK))

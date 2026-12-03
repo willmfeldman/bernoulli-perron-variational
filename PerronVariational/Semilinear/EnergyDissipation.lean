@@ -8,6 +8,11 @@ module
 public import PerronVariational.Semilinear.EnergyDissipationStepB
 import Mathlib.Order.CompletePartialOrder
 import PerronVariational.Semilinear.Profiles
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.Analysis.Calculus.Deriv.Slope
+import Mathlib.Analysis.Calculus.ContDiff.RCLike
+import Mathlib.Analysis.Calculus.Deriv.Mul
 
 /-!
 # Energy dissipation, part 4: the limit `h → 0` (Step C) and the main theorem
@@ -166,7 +171,8 @@ theorem aemeasurable_grad_sq (hU : IsOpen U) (hu : IsSemilinearSolution U Q β �
       ((volume.restrict U).prod (volume.restrict (Ioc a b))) := by
   rw [← restrict_prod_eq]
   refine ENNReal.measurable_ofReal.comp_aemeasurable ?_
-  exact ((hu.2.1.2.2.1.norm.pow 2).mono fun p hp ↦ ⟨hp.1, ha.trans_lt hp.2.1⟩).aemeasurable
+  exact ((hu.2.1.2.2.1.norm.pow 2).mono fun p (hp : p ∈ U ×ˢ Ioc a b) ↦
+    ⟨hp.1, ha.trans_lt hp.2.1⟩).aemeasurable
     (hU.measurableSet.prod measurableSet_Ioc)
 
 /-- Step A, stated as a lintegral over `U × (0, s]`. -/
@@ -333,7 +339,7 @@ theorem fixed_h_estimate (hU : IsOpen U) (hUb : Bornology.IsBounded U)
   have hpotc : ContinuousOn (fun q : E d × ℝ ↦ potential Q β ε q.1 q.2) (U ×ˢ univ) := by
     have hBc : Continuous (bigBEps β ε) :=
       continuous_iff_continuousAt.2 fun z ↦ (hβ.hasDerivAt_bigBEps ε z).continuousAt
-    exact ((hQ.comp continuousOn_fst fun q hq ↦ hq.1).pow 2).mul
+    exact ((hQ.comp continuousOn_fst fun q hq ↦ (Set.mem_prod.1 hq).1).pow 2).mul
       (hBc.comp continuous_snd).continuousOn
   have hu2c : ContinuousOn (fun p : E d × ℝ ↦ u (p.1, p.2 + h)) Ω :=
     hu.2.1.1.comp (by fun_prop : Continuous fun p : E d × ℝ ↦ (p.1, p.2 + h)).continuousOn
@@ -674,7 +680,7 @@ theorem lintegral_dt_sq_le_liminf (hU : IsOpen U) (hUb : Bornology.IsBounded U)
         (prod_mono le_rfl Icc_subset_Ici_self))
     have hi : IntegrableOn (fun p ↦ dq u (step n) p ^ 2) (U ×ˢ Ioc (step n ^ 2) T) :=
       integrableOn_of_continuousOn_of_bdd hΩm (hUb.prod (Metric.isBounded_Ioc _ _))
-        (((continuousOn_dq hu (step_pos n).le).mono fun p hp ↦
+        (((continuousOn_dq hu (step_pos n).le).mono fun p (hp : p ∈ U ×ˢ Ioc (step n ^ 2) T) ↦
           ⟨subset_closure hp.1, ((sq_nonneg _).trans hp.2.1.le)⟩).pow 2) (C := C₁ ^ 2)
         fun p hp ↦ by
           rw [abs_pow]

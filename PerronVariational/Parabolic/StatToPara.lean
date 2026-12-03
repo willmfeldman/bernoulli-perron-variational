@@ -7,6 +7,8 @@ module
 
 public import PerronVariational.Defs.Parabolic
 public import PerronVariational.Defs.Stationary
+import Mathlib.Analysis.Calculus.Deriv.Slope
+import Mathlib.Analysis.Calculus.Deriv.Add
 
 /-!
 # Stationary solutions are stationary parabolic solutions ([Remark 3.4](#AFS:r.statToPara))
@@ -108,7 +110,8 @@ theorem IsViscSub.isParaSub_const {U : Set (E d)} {Q u : E d → ℝ} (hu : IsVi
   by_contra hcon
   rw [not_lt] at hcon
   have hwc : ContinuousOn (fun q : E d × ℝ ↦ φ q - u q.1) (closure V ×ˢ Icc a b) :=
-    hφs.continuous.continuousOn.sub ((hu.1.comp continuousOn_fst fun q hq ↦ hq.1).mono hVU)
+    hφs.continuous.continuousOn.sub
+      ((hu.1.comp continuousOn_fst fun q hq ↦ (Set.mem_prod.1 hq).1).mono hVU)
   obtain ⟨⟨y₀, t₀⟩, ⟨hp₀E, hy₀V, ht₀⟩, hf₀, hfirst⟩ := exists_first_crossing hVb isClosed_closure
     hwc ⟨hpE, subset_closure hpcyl.1, Ioc_subset_Icc_self hpcyl.2⟩ (by simpa using hcon)
   simp only at hf₀ hfirst hy₀V ht₀
@@ -190,7 +193,8 @@ theorem IsViscSuper.isParaSuper_const {U : Set (E d)} {Q u : E d → ℝ} (hu : 
   by_contra hcon
   rw [not_lt] at hcon
   have hwc : ContinuousOn (fun q : E d × ℝ ↦ u q.1 - φ q) (closure V ×ˢ Icc a b) :=
-    ((hu.1.comp continuousOn_fst fun q hq ↦ hq.1).mono hVU).sub hφs.continuous.continuousOn
+    ((hu.1.comp continuousOn_fst fun q hq ↦ (Set.mem_prod.1 hq).1).mono hVU).sub
+      hφs.continuous.continuousOn
   obtain ⟨⟨y₀, t₀⟩, ⟨hp₀E, hy₀V, ht₀⟩, hf₀, hfirst⟩ := exists_first_crossing hVb isClosed_closure
     hwc ⟨hpE, subset_closure hpcyl.1, Ioc_subset_Icc_self hpcyl.2⟩ (by simpa using hcon)
   simp only at hf₀ hfirst hy₀V ht₀

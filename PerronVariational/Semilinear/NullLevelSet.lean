@@ -86,6 +86,7 @@ theorem exists_density_le_of_gradient_ne_zero {g : F → ℝ} {x : F} (hgx : g x
   -- the half-ball at scale `r`
   set H : Set F := {y | ‖y - x‖ ≤ r ∧ r / 2 < ⟪u, y - x⟫} with hH_def
   have hHmeas : MeasurableSet H := by
+    rw [show H = {y : F | ‖y - x‖ ≤ r} ∩ {y | r / 2 < ⟪u, y - x⟫} from rfl]
     refine (isClosed_le (continuous_norm.comp (continuous_id.sub continuous_const))
       continuous_const).measurableSet.inter ?_
     have hc : Continuous fun y : F ↦ ⟪u, y - x⟫ :=

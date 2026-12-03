@@ -8,6 +8,10 @@ module
 public import PerronVariational.Basic.Setting -- shake: keep
 public import Mathlib.Analysis.InnerProductSpace.Laplacian
 import Mathlib.Order.CompletePartialOrder
+import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 /-!
 # Positive density of `{φ < 0}` at a touching point

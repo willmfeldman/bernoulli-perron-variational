@@ -141,7 +141,7 @@ theorem volume_chi_mem_Ioo_eq_zero (hβ : IsReactionProfile β) {Ω K : Set (E d
     have hpos : 0 < c / ε n := div_pos hc (hε n)
     have hne : ENNReal.ofReal (c / ε n) ≠ 0 := by simpa using hpos
     calc volume (A n) = volume (A n ∩ K) := by
-          rw [inter_eq_left.2 (fun p hp ↦ hp.1)]
+          rw [inter_eq_left.2 (fun p (hp : p ∈ A n) ↦ hp.1)]
       _ ≤ volume.restrict K (A n) := Measure.le_restrict_apply _ _
       _ ≤ volume.restrict K {p | ENNReal.ofReal (c / ε n) ≤ f p} := measure_mono hsub
       _ ≤ ENNReal.ofReal C / ENNReal.ofReal (c / ε n) := by
@@ -236,16 +236,16 @@ theorem exists_subseq_ae_tendsto_of_tendstoLpLoc {Ω : Set (E d × ℝ)} (hΩ : 
     intro m
     have hmeasK : ∀ n, AEMeasurable (fun p ↦ ‖f (φ (n + m)) p - f₀ p‖ₑ)
         (volume.restrict (K m)) := fun n ↦
-      (((hf _).sub hf₀).mono_measure (Measure.restrict_mono (hKΩ m) le_rfl)).enorm
+      (((hf _).sub hf₀).mono_measure (Measure.restrict_mono (hKΩ m) le_rfl)).eNorm
     have hsum : ∫⁻ p in K m, ∑' n, ‖f (φ (n + m)) p - f₀ p‖ₑ ≠ ⊤ := by
       rw [lintegral_tsum hmeasK]
       refine ne_top_of_le_ne_top (b := ∑' n : ℕ, (2⁻¹ : ℝ≥0∞) ^ n) ?_
-        (ENNReal.tsum_le_tsum fun n ↦ ?_)
+        (tsum_le_tsum fun n ↦ ?_)
       · rw [ENNReal.tsum_geometric, ENNReal.one_sub_inv_two, inv_inv]
         exact ENNReal.ofNat_ne_top
       · calc ∫⁻ p in K m, ‖f (φ (n + m)) p - f₀ p‖ₑ
             = eLpNorm (f (φ (n + m)) - f₀) 1 (volume.restrict (K m)) :=
-              (eLpNorm_one_eq_lintegral_enorm
+              (eLpNorm_one_eq_lintegral_eNorm
                 (((hf _).sub hf₀).mono_measure (Measure.restrict_mono (hKΩ m) le_rfl))).symm
           _ ≤ eLpNorm (f (φ (n + m)) - f₀) 1 (volume.restrict (K (n + m))) :=
               eLpNorm_mono_measure _

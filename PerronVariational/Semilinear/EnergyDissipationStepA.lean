@@ -102,7 +102,7 @@ theorem continuousOn_reaction {U : Set (E d)} {I : Set ℝ} {Q : E d → ℝ} {�
     {u : E d × ℝ → ℝ} (hQ : ContinuousOn Q U) (hβ : Continuous β)
     (hu : ContinuousOn u (U ×ˢ I)) : ContinuousOn (reaction Q β ε u) (U ×ˢ I) := by
   have hβε : Continuous (betaEps β ε) := (hβ.comp (continuous_id.div_const ε)).div_const ε
-  exact ((hQ.comp continuousOn_fst fun p hp ↦ hp.1).pow 2).mul
+  exact ((hQ.comp continuousOn_fst fun p (hp : p ∈ U ×ˢ I) ↦ hp.1).pow 2).mul
     (hβε.comp_continuousOn hu)
 
 section Solution
@@ -508,7 +508,7 @@ theorem integrable_slice_term (hU : IsOpen U) (hUb : Bornology.IsBounded U)
   · by_cases hxU : x ∈ U
     · rw [indicator_of_mem (show (x, t) ∈ U ×ˢ Ioc 0 s from ⟨hxU, ht⟩),
         trunc_eq_zero hσ (abs_lt_of_notMem_sliceSet (subset_closure hxU) hx).le, mul_zero]
-    · rw [indicator_of_notMem (fun h ↦ hxU h.1)]
+    · rw [indicator_of_notMem (fun h ↦ hxU (Set.mem_prod.1 h).1)]
 
 /-- `I_σ(t) = -∫ (∂ₜu + f) T_σ(w)(·, t)` for `t ∈ (0, s]`. -/
 theorem sliceInt_eq (hU : IsOpen U) (hUb : Bornology.IsBounded U) (hQ : ContinuousOn Q U)
@@ -529,8 +529,8 @@ theorem sliceInt_eq (hU : IsOpen U) (hUb : Bornology.IsBounded U) (hQ : Continuo
       indicator_of_mem (show (x, t) ∈ U ×ˢ Ioc 0 s from ⟨hxU, ht⟩)]
     ring
   · simp only [dtTerm, rxnTerm, sliceTest]
-    rw [indicator_of_notMem hxU, indicator_of_notMem (fun h ↦ hxU h.1),
-      indicator_of_notMem (fun h ↦ hxU h.1)]
+    rw [indicator_of_notMem hxU, indicator_of_notMem (fun h ↦ hxU (Set.mem_prod.1 h).1),
+      indicator_of_notMem (fun h ↦ hxU (Set.mem_prod.1 h).1)]
     ring
 
 /-- `∫_I ∫ F(x, t) dx dt = ∫ F` for integrable `F` vanishing for `t ∉ I`. -/
@@ -556,8 +556,8 @@ theorem setIntegral_sliceInt (hU : IsOpen U) (hUb : Bornology.IsBounded U)
   rw [setIntegral_congr_fun measurableSet_Ioc fun t ht ↦ sliceInt_eq hU hUb hQ hβ hu hg hσ ht,
     integral_neg, integral_add (integrableOn_integral_slice h1 _)
       (integrableOn_integral_slice h2 _),
-    setIntegral_integral_eq h1 fun x t ht ↦ indicator_of_notMem (fun h ↦ ht h.2) _,
-    setIntegral_integral_eq h2 fun x t ht ↦ indicator_of_notMem (fun h ↦ ht h.2) _]
+    setIntegral_integral_eq h1 fun x t ht ↦ indicator_of_notMem (fun h ↦ ht (Set.mem_prod.1 h).2) _,
+    setIntegral_integral_eq h2 fun x t ht ↦ indicator_of_notMem (fun h ↦ ht (Set.mem_prod.1 h).2) _]
 
 theorem integrableOn_sliceInt (hU : IsOpen U) (hUb : Bornology.IsBounded U)
     (hQ : ContinuousOn Q U) (hβ : Continuous β) (hu : IsSemilinearSolution U Q β ε g u)
@@ -589,8 +589,8 @@ theorem integral_dtTerm_slice_nonneg (hU : IsOpen U) (hUb : Bornology.IsBounded 
           by_contra h; exact htτ ⟨lt_of_not_ge h, ht.2⟩
         rw [trunc_eq_zero_of_notMem_bigSet hσ (s := s)
           ⟨subset_closure hx, ht.1.le, ht.2⟩ fun hK ↦ by linarith [hτK _ hK], mul_zero]
-    · rw [dtTerm, indicator_of_notMem (fun h ↦ ht h.2), indicator_of_notMem
-        (fun h ↦ ht ⟨hτ.trans h.1, h.2⟩)]
+    · rw [dtTerm, indicator_of_notMem (fun h ↦ ht (Set.mem_prod.1 h).2), indicator_of_notMem
+        (fun (h : t ∈ Ioc τ s) ↦ ht ⟨hτ.trans h.1, h.2⟩)]
   have hcont : ContinuousOn (fun t ↦ dₜ u (x, t) * trunc σ (u (x, t) - g x)) (Ioi 0) := by
     have hemb : ContinuousOn (fun t : ℝ ↦ (x, t)) (Ioi 0) :=
       (continuous_const.prodMk continuous_id).continuousOn
